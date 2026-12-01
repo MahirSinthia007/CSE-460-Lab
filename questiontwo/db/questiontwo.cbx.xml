@@ -1,0 +1,7 @@
+<?xml version="1.0" ?>
+<LOG_ROOT>
+	<PROJECT NAME="questiontwo">
+		<CBX_INST_ENTRY INSTANCE_NAME="|questiontwo|lpm_mux:Mux0" CBX_FILE_NAME="mux_vec.tdf"/>
+		<CBX_INST_ENTRY INSTANCE_NAME="|questiontwo|lpm_mux:Mux1" CBX_FILE_NAME="mux_vec.tdf"/>
+	</PROJECT>
+</LOG_ROOT>
