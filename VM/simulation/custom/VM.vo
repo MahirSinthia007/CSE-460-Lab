@@ -1,0 +1,4874 @@
+// Copyright (C) 1991-2008 Altera Corporation
+// Your use of Altera Corporation's design tools, logic functions 
+// and other software and tools, and its AMPP partner logic 
+// functions, and any output files from any of the foregoing 
+// (including device programming or simulation files), and any 
+// associated documentation or information are expressly subject 
+// to the terms and conditions of the Altera Program License 
+// Subscription Agreement, Altera MegaCore Function License 
+// Agreement, or other applicable license agreement, including, 
+// without limitation, that your use is for the sole purpose of 
+// programming logic devices manufactured by Altera and sold by 
+// Altera or its authorized distributors.  Please refer to the 
+// applicable agreement for further details.
+
+// VENDOR "Altera"
+// PROGRAM "Quartus II"
+// VERSION "Version 8.1 Build 163 10/28/2008 SJ Web Edition"
+
+// DATE "12/01/2026 19:31:18"
+
+// 
+// Device: Altera EPF10K30ETC144-1 Package TQFP144
+// 
+
+// 
+// This Verilog file should be used for Custom Verilog HDL only
+// 
+
+`timescale 1 ps/ 1 ps
+
+module VM (
+	cash_in,
+	PV,
+	Reset,
+	Clock,
+	purchase,
+	Tk_Cl,
+	cash_return,
+	MV,
+	y,
+	Y);
+input 	[2:0] cash_in;
+input 	[9:0] PV;
+input 	Reset;
+input 	Clock;
+output 	purchase;
+output 	[8:0] Tk_Cl;
+output 	[8:0] cash_return;
+output 	[9:0] MV;
+output 	y;
+output 	Y;
+
+wire gnd = 1'b0;
+wire vcc = 1'b1;
+
+tri1 devclrn;
+tri1 devpor;
+tri1 devoe;
+// synopsys translate_off
+initial $sdf_annotate("VM_v.sdo");
+// synopsys translate_on
+
+wire \LessThan2~908_combout ;
+wire \LessThan2~912_combout ;
+wire \LessThan2~913_combout ;
+wire \LessThan0~1340_combout ;
+wire \LessThan0~1341_combout ;
+wire \LessThan0~1342_combout ;
+wire \LessThan0~1343_combout ;
+wire \purchase~40_combout ;
+wire \cash_return[0]~2062_combout ;
+wire \cash_return[0]~2063_combout ;
+wire \cash_return[1]~2065_combout ;
+wire \cash_return[1]~2066_combout ;
+wire \cash_return[2]~2068_combout ;
+wire \cash_return[2]~2069_combout ;
+wire \cash_return[3]~2071_combout ;
+wire \cash_return[3]~2072_combout ;
+wire \cash_return[4]~2074_combout ;
+wire \cash_return[4]~2075_combout ;
+wire \cash_return[5]~2077_combout ;
+wire \cash_return[5]~2078_combout ;
+wire \cash_return[6]~2080_combout ;
+wire \cash_return[6]~2081_combout ;
+wire \cash_return[7]~2083_combout ;
+wire \cash_return[7]~2084_combout ;
+wire \cash_return[8]~2086_combout ;
+wire \cash_return[8]~2087_combout ;
+wire \Equal1~205_combout ;
+wire \LessThan2~922_combout ;
+wire \LessThan2~924_combout ;
+wire \LessThan0~1349_combout ;
+wire \LessThan0~1351_combout ;
+wire \LessThan0~1352_combout ;
+wire \LessThan0~1353_combout ;
+wire \Mux18~12_combout ;
+wire \Tk_Cl[6]$latch~combout ;
+wire \Mux17~12_combout ;
+wire \Tk_Cl[8]$latch~combout ;
+wire \Mux12~13_combout ;
+wire \Tk_Cl[3]$latch~combout ;
+wire \Equal2~73_combout ;
+wire \Mux6~93_combout ;
+wire \Tk_Cl[2]$latch~combout ;
+wire \Tk_Cl[1]$latch~combout ;
+wire \Mux9~14_combout ;
+wire \Tk_Cl[0]$latch~combout ;
+wire \Equal2~72_combout ;
+wire \Reset~dataout ;
+wire \Clock~dataout ;
+wire \MV[1]~reg0_regout ;
+wire \MV[2]~reg0_regout ;
+wire \MV[3]~reg0_regout ;
+wire \MV[4]~reg0_regout ;
+wire \MV[5]~reg0_regout ;
+wire \MV[6]~reg0_regout ;
+wire \MV[7]~reg0_regout ;
+wire \MV[8]~reg0_regout ;
+wire \Mux8~18_combout ;
+wire \MV[9]~reg0_regout ;
+wire \LessThan2~910_combout ;
+wire \LessThan2~911_combout ;
+wire \LessThan2~945 ;
+wire \LessThan2~928_combout ;
+wire \LessThan2~909_combout ;
+wire \LessThan2~921_combout ;
+wire \LessThan2~942 ;
+wire \LessThan2~927_combout ;
+wire \LessThan2~938 ;
+wire \LessThan2~926_combout ;
+wire \Mux14~18_combout ;
+wire \Tk_Cl[5]$latch~combout ;
+wire \Mux3~91_combout ;
+wire \Mux5~62_combout ;
+wire \Mux13~20_combout ;
+wire \Tk_Cl[4]$latch~combout ;
+wire \Mux4~100_combout ;
+wire \LessThan0~1350_combout ;
+wire \LessThan0~1368 ;
+wire \LessThan0~1356_combout ;
+wire \Mux2~35_combout ;
+wire \Mux0~63_combout ;
+wire \LessThan0~1338_combout ;
+wire \LessThan0~1339_combout ;
+wire \LessThan0~1365 ;
+wire \LessThan0~1355_combout ;
+wire \y~reg0_regout ;
+wire \Equal0~164_combout ;
+wire \Equal0~163_combout ;
+wire \Equal0~165_combout ;
+wire \purchase~39_combout ;
+wire \Tk_Cl[8]$latch~4_combout ;
+wire \Mux6~94_combout ;
+wire \Mux7~35_combout ;
+wire \Equal1~210 ;
+wire \Equal1~207_combout ;
+wire \MV[0]~reg0_regout ;
+wire \cash_return[0]~2109 ;
+wire \cash_return[0]~2089_combout ;
+wire \cash_return[1]~2113 ;
+wire \cash_return[1]~2090_combout ;
+wire \cash_return[2]~2117 ;
+wire \cash_return[2]~2091_combout ;
+wire \cash_return[3]~2121 ;
+wire \cash_return[3]~2092_combout ;
+wire \cash_return[4]~2125 ;
+wire \cash_return[4]~2093_combout ;
+wire \cash_return[5]~2129 ;
+wire \cash_return[5]~2094_combout ;
+wire \cash_return[6]~2133 ;
+wire \cash_return[6]~2095_combout ;
+wire \cash_return[7]~2137 ;
+wire \cash_return[7]~2096_combout ;
+wire \cash_return[8]~2141 ;
+wire \cash_return[8]~2097_combout ;
+wire \Y~28_combout ;
+wire [9:0] \PV~dataout ;
+wire [2:0] \cash_in~dataout ;
+wire [9:0] \Add3|adder|unreg_res_node ;
+wire [9:0] \Add1|adder|result_node|cout ;
+wire [9:0] \Add1|adder|result_node|cs_buffer ;
+wire [9:0] \Add1|adder|unreg_res_node ;
+wire [9:0] \Add3|adder|result_node|cs_buffer ;
+wire [9:0] \Add3|adder|result_node|cout ;
+wire [9:0] \Add2|adder|result_node|cs_buffer ;
+wire [9:0] \Add2|adder|result_node|cout ;
+wire [9:0] \Add2|adder|unreg_res_node ;
+wire [9:0] \Add0|adder|result_node|cs_buffer ;
+wire [9:0] \Add0|adder|result_node|cout ;
+wire [9:0] \Add0|adder|unreg_res_node ;
+
+
+// atom is at LC3_E1
+flex10ke_lcell \LessThan2~908 (
+// Equation(s):
+// \LessThan2~908_combout  = \Add1|adder|result_node|cs_buffer [3] & !\Add1|adder|result_node|cs_buffer [2] & \PV~dataout [2] & \PV~dataout [3] # !\Add1|adder|result_node|cs_buffer [3] & (\PV~dataout [3] # !\Add1|adder|result_node|cs_buffer [2] & \PV~dataout 
+// [2])
+
+	.dataa(\Add1|adder|result_node|cs_buffer [3]),
+	.datab(\Add1|adder|result_node|cs_buffer [2]),
+	.datac(\PV~dataout [2]),
+	.datad(\PV~dataout [3]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan2~908_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \LessThan2~908 .clock_enable_mode = "false";
+defparam \LessThan2~908 .lut_mask = "7510";
+defparam \LessThan2~908 .operation_mode = "normal";
+defparam \LessThan2~908 .output_mode = "comb_only";
+defparam \LessThan2~908 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_E9
+flex10ke_lcell \LessThan2~912 (
+// Equation(s):
+// \LessThan2~912_combout  = \PV~dataout [9] & \Add1|adder|unreg_res_node [9] & (\PV~dataout [8] $ !\Add1|adder|result_node|cs_buffer [8]) # !\PV~dataout [9] & !\Add1|adder|unreg_res_node [9] & (\PV~dataout [8] $ !\Add1|adder|result_node|cs_buffer [8])
+
+	.dataa(\PV~dataout [9]),
+	.datab(\PV~dataout [8]),
+	.datac(\Add1|adder|result_node|cs_buffer [8]),
+	.datad(\Add1|adder|unreg_res_node [9]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan2~912_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \LessThan2~912 .clock_enable_mode = "false";
+defparam \LessThan2~912 .lut_mask = "8241";
+defparam \LessThan2~912 .operation_mode = "normal";
+defparam \LessThan2~912 .output_mode = "comb_only";
+defparam \LessThan2~912 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_E3
+flex10ke_lcell \LessThan0~1340 (
+// Equation(s):
+// \LessThan0~1340_combout  = !\Mux0~63_combout  & (\PV~dataout [7] # \PV~dataout [8])
+
+	.dataa(vcc),
+	.datab(\Mux0~63_combout ),
+	.datac(\PV~dataout [7]),
+	.datad(\PV~dataout [8]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan0~1340_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \LessThan0~1340 .clock_enable_mode = "false";
+defparam \LessThan0~1340 .lut_mask = "3330";
+defparam \LessThan0~1340 .operation_mode = "normal";
+defparam \LessThan0~1340 .output_mode = "comb_only";
+defparam \LessThan0~1340 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_E3
+flex10ke_lcell \LessThan0~1341 (
+// Equation(s):
+// \LessThan0~1341_combout  = \LessThan0~1340_combout  # !\Mux2~35_combout  & \PV~dataout [6] & \LessThan0~1338_combout 
+
+	.dataa(\Mux2~35_combout ),
+	.datab(\PV~dataout [6]),
+	.datac(\LessThan0~1338_combout ),
+	.datad(\LessThan0~1340_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan0~1341_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \LessThan0~1341 .clock_enable_mode = "false";
+defparam \LessThan0~1341 .lut_mask = "ff40";
+defparam \LessThan0~1341 .operation_mode = "normal";
+defparam \LessThan0~1341 .output_mode = "comb_only";
+defparam \LessThan0~1341 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_E17
+flex10ke_lcell \LessThan0~1342 (
+// Equation(s):
+// \LessThan0~1342_combout  = \LessThan0~1341_combout  # \PV~dataout [9]
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\LessThan0~1341_combout ),
+	.datad(\PV~dataout [9]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan0~1342_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \LessThan0~1342 .clock_enable_mode = "false";
+defparam \LessThan0~1342 .lut_mask = "fff0";
+defparam \LessThan0~1342 .operation_mode = "normal";
+defparam \LessThan0~1342 .output_mode = "comb_only";
+defparam \LessThan0~1342 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_E18
+flex10ke_lcell \purchase~40 (
+// Equation(s):
+// \purchase~40_combout  = !\y~reg0_regout  & \LessThan0~1355_combout 
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\y~reg0_regout ),
+	.datad(\LessThan0~1355_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\purchase~40_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \purchase~40 .clock_enable_mode = "false";
+defparam \purchase~40 .lut_mask = "0f00";
+defparam \purchase~40 .operation_mode = "normal";
+defparam \purchase~40 .output_mode = "comb_only";
+defparam \purchase~40 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_E13
+flex10ke_lcell \Add0|adder|result_node|cs_buffer[1] (
+// Equation(s):
+// \Add0|adder|result_node|cs_buffer [1] = \Mux8~18_combout  $ \PV~dataout [0]
+// \Add0|adder|result_node|cout [1] = CARRY(\Mux8~18_combout  # !\PV~dataout [0])
+
+	.dataa(\Mux8~18_combout ),
+	.datab(\PV~dataout [0]),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add0|adder|result_node|cs_buffer [1]),
+	.regout(),
+	.cout(\Add0|adder|result_node|cout [1]),
+	.cascout());
+// synopsys translate_off
+defparam \Add0|adder|result_node|cs_buffer[1] .clock_enable_mode = "false";
+defparam \Add0|adder|result_node|cs_buffer[1] .lut_mask = "66bb";
+defparam \Add0|adder|result_node|cs_buffer[1] .operation_mode = "arithmetic";
+defparam \Add0|adder|result_node|cs_buffer[1] .output_mode = "comb_only";
+defparam \Add0|adder|result_node|cs_buffer[1] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_E13
+flex10ke_lcell \cash_return[0]~2062 (
+// Equation(s):
+// \cash_return[0]~2062_combout  = \purchase~40_combout  & (\Equal0~165_combout  & (\Add0|adder|result_node|cs_buffer [1]) # !\Equal0~165_combout  & \Mux8~18_combout )
+
+	.dataa(\Equal0~165_combout ),
+	.datab(\Mux8~18_combout ),
+	.datac(\Add0|adder|result_node|cs_buffer [1]),
+	.datad(\purchase~40_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[0]~2062_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \cash_return[0]~2062 .clock_enable_mode = "false";
+defparam \cash_return[0]~2062 .lut_mask = "e400";
+defparam \cash_return[0]~2062 .operation_mode = "normal";
+defparam \cash_return[0]~2062 .output_mode = "comb_only";
+defparam \cash_return[0]~2062 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_E13
+flex10ke_lcell \Add0|adder|result_node|cs_buffer[2] (
+// Equation(s):
+// \Add0|adder|result_node|cs_buffer [2] = \Mux7~35_combout  $ \PV~dataout [1] $ \Add0|adder|result_node|cout [1]
+// \Add0|adder|result_node|cout [2] = CARRY(\Mux7~35_combout  & (\Add0|adder|result_node|cout [1] # !\PV~dataout [1]) # !\Mux7~35_combout  & !\PV~dataout [1] & \Add0|adder|result_node|cout [1])
+
+	.dataa(\Mux7~35_combout ),
+	.datab(\PV~dataout [1]),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add0|adder|result_node|cout [1]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add0|adder|result_node|cs_buffer [2]),
+	.regout(),
+	.cout(\Add0|adder|result_node|cout [2]),
+	.cascout());
+// synopsys translate_off
+defparam \Add0|adder|result_node|cs_buffer[2] .cin_used = "true";
+defparam \Add0|adder|result_node|cs_buffer[2] .clock_enable_mode = "false";
+defparam \Add0|adder|result_node|cs_buffer[2] .lut_mask = "96b2";
+defparam \Add0|adder|result_node|cs_buffer[2] .operation_mode = "arithmetic";
+defparam \Add0|adder|result_node|cs_buffer[2] .output_mode = "comb_only";
+defparam \Add0|adder|result_node|cs_buffer[2] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_E13
+flex10ke_lcell \cash_return[1]~2065 (
+// Equation(s):
+// \cash_return[1]~2065_combout  = \purchase~40_combout  & (\Equal0~165_combout  & !\Add0|adder|result_node|cs_buffer [2] # !\Equal0~165_combout  & (\Mux7~35_combout ))
+
+	.dataa(\Add0|adder|result_node|cs_buffer [2]),
+	.datab(\Equal0~165_combout ),
+	.datac(\Mux7~35_combout ),
+	.datad(\purchase~40_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[1]~2065_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \cash_return[1]~2065 .clock_enable_mode = "false";
+defparam \cash_return[1]~2065 .lut_mask = "7400";
+defparam \cash_return[1]~2065 .operation_mode = "normal";
+defparam \cash_return[1]~2065 .output_mode = "comb_only";
+defparam \cash_return[1]~2065 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_E13
+flex10ke_lcell \Add0|adder|result_node|cs_buffer[3] (
+// Equation(s):
+// \Add0|adder|result_node|cs_buffer [3] = \Mux6~94_combout  $ \PV~dataout [2] $ \Add0|adder|result_node|cout [2]
+// \Add0|adder|result_node|cout [3] = CARRY(\Mux6~94_combout  & (\Add0|adder|result_node|cout [2] # !\PV~dataout [2]) # !\Mux6~94_combout  & !\PV~dataout [2] & \Add0|adder|result_node|cout [2])
+
+	.dataa(\Mux6~94_combout ),
+	.datab(\PV~dataout [2]),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add0|adder|result_node|cout [2]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add0|adder|result_node|cs_buffer [3]),
+	.regout(),
+	.cout(\Add0|adder|result_node|cout [3]),
+	.cascout());
+// synopsys translate_off
+defparam \Add0|adder|result_node|cs_buffer[3] .cin_used = "true";
+defparam \Add0|adder|result_node|cs_buffer[3] .clock_enable_mode = "false";
+defparam \Add0|adder|result_node|cs_buffer[3] .lut_mask = "96b2";
+defparam \Add0|adder|result_node|cs_buffer[3] .operation_mode = "arithmetic";
+defparam \Add0|adder|result_node|cs_buffer[3] .output_mode = "comb_only";
+defparam \Add0|adder|result_node|cs_buffer[3] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_E13
+flex10ke_lcell \cash_return[2]~2068 (
+// Equation(s):
+// \cash_return[2]~2068_combout  = \purchase~40_combout  & (\Equal0~165_combout  & !\Add0|adder|result_node|cs_buffer [3] # !\Equal0~165_combout  & (\Mux6~94_combout ))
+
+	.dataa(\Add0|adder|result_node|cs_buffer [3]),
+	.datab(\Equal0~165_combout ),
+	.datac(\Mux6~94_combout ),
+	.datad(\purchase~40_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[2]~2068_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \cash_return[2]~2068 .clock_enable_mode = "false";
+defparam \cash_return[2]~2068 .lut_mask = "7400";
+defparam \cash_return[2]~2068 .operation_mode = "normal";
+defparam \cash_return[2]~2068 .output_mode = "comb_only";
+defparam \cash_return[2]~2068 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_E13
+flex10ke_lcell \Add0|adder|result_node|cs_buffer[4] (
+// Equation(s):
+// \Add0|adder|result_node|cs_buffer [4] = \Mux5~62_combout  $ \PV~dataout [3] $ \Add0|adder|result_node|cout [3]
+// \Add0|adder|result_node|cout [4] = CARRY(\Mux5~62_combout  & (\Add0|adder|result_node|cout [3] # !\PV~dataout [3]) # !\Mux5~62_combout  & !\PV~dataout [3] & \Add0|adder|result_node|cout [3])
+
+	.dataa(\Mux5~62_combout ),
+	.datab(\PV~dataout [3]),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add0|adder|result_node|cout [3]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add0|adder|result_node|cs_buffer [4]),
+	.regout(),
+	.cout(\Add0|adder|result_node|cout [4]),
+	.cascout());
+// synopsys translate_off
+defparam \Add0|adder|result_node|cs_buffer[4] .cin_used = "true";
+defparam \Add0|adder|result_node|cs_buffer[4] .clock_enable_mode = "false";
+defparam \Add0|adder|result_node|cs_buffer[4] .lut_mask = "96b2";
+defparam \Add0|adder|result_node|cs_buffer[4] .operation_mode = "arithmetic";
+defparam \Add0|adder|result_node|cs_buffer[4] .output_mode = "comb_only";
+defparam \Add0|adder|result_node|cs_buffer[4] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_E13
+flex10ke_lcell \cash_return[3]~2071 (
+// Equation(s):
+// \cash_return[3]~2071_combout  = \purchase~40_combout  & (\Equal0~165_combout  & !\Add0|adder|result_node|cs_buffer [4] # !\Equal0~165_combout  & (\Mux5~62_combout ))
+
+	.dataa(\Add0|adder|result_node|cs_buffer [4]),
+	.datab(\Equal0~165_combout ),
+	.datac(\Mux5~62_combout ),
+	.datad(\purchase~40_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[3]~2071_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \cash_return[3]~2071 .clock_enable_mode = "false";
+defparam \cash_return[3]~2071 .lut_mask = "7400";
+defparam \cash_return[3]~2071 .operation_mode = "normal";
+defparam \cash_return[3]~2071 .output_mode = "comb_only";
+defparam \cash_return[3]~2071 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_E15
+flex10ke_lcell \Add0|adder|result_node|cs_buffer[5] (
+// Equation(s):
+// \Add0|adder|result_node|cs_buffer [5] = \Mux4~100_combout  $ \PV~dataout [4] $ \Add0|adder|result_node|cout [4]
+// \Add0|adder|result_node|cout [5] = CARRY(\Mux4~100_combout  & (\Add0|adder|result_node|cout [4] # !\PV~dataout [4]) # !\Mux4~100_combout  & !\PV~dataout [4] & \Add0|adder|result_node|cout [4])
+
+	.dataa(\Mux4~100_combout ),
+	.datab(\PV~dataout [4]),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add0|adder|result_node|cout [4]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add0|adder|result_node|cs_buffer [5]),
+	.regout(),
+	.cout(\Add0|adder|result_node|cout [5]),
+	.cascout());
+// synopsys translate_off
+defparam \Add0|adder|result_node|cs_buffer[5] .cin_used = "true";
+defparam \Add0|adder|result_node|cs_buffer[5] .clock_enable_mode = "false";
+defparam \Add0|adder|result_node|cs_buffer[5] .lut_mask = "96b2";
+defparam \Add0|adder|result_node|cs_buffer[5] .operation_mode = "arithmetic";
+defparam \Add0|adder|result_node|cs_buffer[5] .output_mode = "comb_only";
+defparam \Add0|adder|result_node|cs_buffer[5] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_E15
+flex10ke_lcell \cash_return[4]~2074 (
+// Equation(s):
+// \cash_return[4]~2074_combout  = \purchase~40_combout  & (\Equal0~165_combout  & !\Add0|adder|result_node|cs_buffer [5] # !\Equal0~165_combout  & (\Mux4~100_combout ))
+
+	.dataa(\Add0|adder|result_node|cs_buffer [5]),
+	.datab(\Equal0~165_combout ),
+	.datac(\Mux4~100_combout ),
+	.datad(\purchase~40_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[4]~2074_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \cash_return[4]~2074 .clock_enable_mode = "false";
+defparam \cash_return[4]~2074 .lut_mask = "7400";
+defparam \cash_return[4]~2074 .operation_mode = "normal";
+defparam \cash_return[4]~2074 .output_mode = "comb_only";
+defparam \cash_return[4]~2074 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_E15
+flex10ke_lcell \Add0|adder|result_node|cs_buffer[6] (
+// Equation(s):
+// \Add0|adder|result_node|cs_buffer [6] = \Mux3~91_combout  $ \PV~dataout [5] $ \Add0|adder|result_node|cout [5]
+// \Add0|adder|result_node|cout [6] = CARRY(\Mux3~91_combout  & (\Add0|adder|result_node|cout [5] # !\PV~dataout [5]) # !\Mux3~91_combout  & !\PV~dataout [5] & \Add0|adder|result_node|cout [5])
+
+	.dataa(\Mux3~91_combout ),
+	.datab(\PV~dataout [5]),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add0|adder|result_node|cout [5]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add0|adder|result_node|cs_buffer [6]),
+	.regout(),
+	.cout(\Add0|adder|result_node|cout [6]),
+	.cascout());
+// synopsys translate_off
+defparam \Add0|adder|result_node|cs_buffer[6] .cin_used = "true";
+defparam \Add0|adder|result_node|cs_buffer[6] .clock_enable_mode = "false";
+defparam \Add0|adder|result_node|cs_buffer[6] .lut_mask = "96b2";
+defparam \Add0|adder|result_node|cs_buffer[6] .operation_mode = "arithmetic";
+defparam \Add0|adder|result_node|cs_buffer[6] .output_mode = "comb_only";
+defparam \Add0|adder|result_node|cs_buffer[6] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_E17
+flex10ke_lcell \cash_return[5]~2077 (
+// Equation(s):
+// \cash_return[5]~2077_combout  = \purchase~40_combout  & (\Equal0~165_combout  & !\Add0|adder|result_node|cs_buffer [6] # !\Equal0~165_combout  & (\Mux3~91_combout ))
+
+	.dataa(\Add0|adder|result_node|cs_buffer [6]),
+	.datab(\Equal0~165_combout ),
+	.datac(\Mux3~91_combout ),
+	.datad(\purchase~40_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[5]~2077_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \cash_return[5]~2077 .clock_enable_mode = "false";
+defparam \cash_return[5]~2077 .lut_mask = "7400";
+defparam \cash_return[5]~2077 .operation_mode = "normal";
+defparam \cash_return[5]~2077 .output_mode = "comb_only";
+defparam \cash_return[5]~2077 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_E15
+flex10ke_lcell \Add0|adder|result_node|cs_buffer[7] (
+// Equation(s):
+// \Add0|adder|result_node|cs_buffer [7] = \Mux2~35_combout  $ \PV~dataout [6] $ \Add0|adder|result_node|cout [6]
+// \Add0|adder|result_node|cout [7] = CARRY(\Mux2~35_combout  & (\Add0|adder|result_node|cout [6] # !\PV~dataout [6]) # !\Mux2~35_combout  & !\PV~dataout [6] & \Add0|adder|result_node|cout [6])
+
+	.dataa(\Mux2~35_combout ),
+	.datab(\PV~dataout [6]),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add0|adder|result_node|cout [6]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add0|adder|result_node|cs_buffer [7]),
+	.regout(),
+	.cout(\Add0|adder|result_node|cout [7]),
+	.cascout());
+// synopsys translate_off
+defparam \Add0|adder|result_node|cs_buffer[7] .cin_used = "true";
+defparam \Add0|adder|result_node|cs_buffer[7] .clock_enable_mode = "false";
+defparam \Add0|adder|result_node|cs_buffer[7] .lut_mask = "96b2";
+defparam \Add0|adder|result_node|cs_buffer[7] .operation_mode = "arithmetic";
+defparam \Add0|adder|result_node|cs_buffer[7] .output_mode = "comb_only";
+defparam \Add0|adder|result_node|cs_buffer[7] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_E18
+flex10ke_lcell \cash_return[6]~2080 (
+// Equation(s):
+// \cash_return[6]~2080_combout  = \purchase~40_combout  & (\Equal0~165_combout  & !\Add0|adder|result_node|cs_buffer [7] # !\Equal0~165_combout  & (\Mux2~35_combout ))
+
+	.dataa(\Add0|adder|result_node|cs_buffer [7]),
+	.datab(\Equal0~165_combout ),
+	.datac(\Mux2~35_combout ),
+	.datad(\purchase~40_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[6]~2080_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \cash_return[6]~2080 .clock_enable_mode = "false";
+defparam \cash_return[6]~2080 .lut_mask = "7400";
+defparam \cash_return[6]~2080 .operation_mode = "normal";
+defparam \cash_return[6]~2080 .output_mode = "comb_only";
+defparam \cash_return[6]~2080 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_E15
+flex10ke_lcell \Add0|adder|result_node|cs_buffer[8] (
+// Equation(s):
+// \Add0|adder|result_node|cs_buffer [8] = \Mux0~63_combout  $ \PV~dataout [7] $ \Add0|adder|result_node|cout [7]
+// \Add0|adder|result_node|cout [8] = CARRY(\Mux0~63_combout  & (\Add0|adder|result_node|cout [7] # !\PV~dataout [7]) # !\Mux0~63_combout  & !\PV~dataout [7] & \Add0|adder|result_node|cout [7])
+
+	.dataa(\Mux0~63_combout ),
+	.datab(\PV~dataout [7]),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add0|adder|result_node|cout [7]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add0|adder|result_node|cs_buffer [8]),
+	.regout(),
+	.cout(\Add0|adder|result_node|cout [8]),
+	.cascout());
+// synopsys translate_off
+defparam \Add0|adder|result_node|cs_buffer[8] .cin_used = "true";
+defparam \Add0|adder|result_node|cs_buffer[8] .clock_enable_mode = "false";
+defparam \Add0|adder|result_node|cs_buffer[8] .lut_mask = "96b2";
+defparam \Add0|adder|result_node|cs_buffer[8] .operation_mode = "arithmetic";
+defparam \Add0|adder|result_node|cs_buffer[8] .output_mode = "comb_only";
+defparam \Add0|adder|result_node|cs_buffer[8] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_E18
+flex10ke_lcell \cash_return[7]~2083 (
+// Equation(s):
+// \cash_return[7]~2083_combout  = \purchase~40_combout  & (\Equal0~165_combout  & !\Add0|adder|result_node|cs_buffer [8] # !\Equal0~165_combout  & (\Mux0~63_combout ))
+
+	.dataa(\Add0|adder|result_node|cs_buffer [8]),
+	.datab(\Equal0~165_combout ),
+	.datac(\Mux0~63_combout ),
+	.datad(\purchase~40_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[7]~2083_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \cash_return[7]~2083 .clock_enable_mode = "false";
+defparam \cash_return[7]~2083 .lut_mask = "7400";
+defparam \cash_return[7]~2083 .operation_mode = "normal";
+defparam \cash_return[7]~2083 .output_mode = "comb_only";
+defparam \cash_return[7]~2083 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_E18
+flex10ke_lcell \cash_return[8]~2086 (
+// Equation(s):
+// \cash_return[8]~2086_combout  = \purchase~40_combout  & (\Equal0~165_combout  & !\Add0|adder|unreg_res_node [9] # !\Equal0~165_combout  & (\Mux0~63_combout ))
+
+	.dataa(\Add0|adder|unreg_res_node [9]),
+	.datab(\Equal0~165_combout ),
+	.datac(\Mux0~63_combout ),
+	.datad(\purchase~40_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[8]~2086_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \cash_return[8]~2086 .clock_enable_mode = "false";
+defparam \cash_return[8]~2086 .lut_mask = "7400";
+defparam \cash_return[8]~2086 .operation_mode = "normal";
+defparam \cash_return[8]~2086 .output_mode = "comb_only";
+defparam \cash_return[8]~2086 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_E15
+flex10ke_lcell \Add0|adder|unreg_res_node[9] (
+// Equation(s):
+// \Add0|adder|unreg_res_node [9] = \Mux0~63_combout  $ \Add0|adder|result_node|cout [8] $ \PV~dataout [8]
+
+	.dataa(vcc),
+	.datab(\Mux0~63_combout ),
+	.datac(vcc),
+	.datad(\PV~dataout [8]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add0|adder|result_node|cout [8]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add0|adder|unreg_res_node [9]),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Add0|adder|unreg_res_node[9] .cin_used = "true";
+defparam \Add0|adder|unreg_res_node[9] .clock_enable_mode = "false";
+defparam \Add0|adder|unreg_res_node[9] .lut_mask = "c33c";
+defparam \Add0|adder|unreg_res_node[9] .operation_mode = "normal";
+defparam \Add0|adder|unreg_res_node[9] .output_mode = "comb_only";
+defparam \Add0|adder|unreg_res_node[9] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_E1
+flex10ke_lcell \Add1|adder|result_node|cs_buffer[1] (
+// Equation(s):
+// \Add1|adder|result_node|cs_buffer [1] = \Mux7~35_combout  $ \MV[1]~reg0_regout  $ \Add1|adder|result_node|cout [0]
+// \Add1|adder|result_node|cout [1] = CARRY(\Mux7~35_combout  & (\MV[1]~reg0_regout  # \Add1|adder|result_node|cout [0]) # !\Mux7~35_combout  & \MV[1]~reg0_regout  & \Add1|adder|result_node|cout [0])
+
+	.dataa(\Mux7~35_combout ),
+	.datab(\MV[1]~reg0_regout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add1|adder|result_node|cout [0]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add1|adder|result_node|cs_buffer [1]),
+	.regout(),
+	.cout(\Add1|adder|result_node|cout [1]),
+	.cascout());
+// synopsys translate_off
+defparam \Add1|adder|result_node|cs_buffer[1] .cin_used = "true";
+defparam \Add1|adder|result_node|cs_buffer[1] .clock_enable_mode = "false";
+defparam \Add1|adder|result_node|cs_buffer[1] .lut_mask = "96e8";
+defparam \Add1|adder|result_node|cs_buffer[1] .operation_mode = "arithmetic";
+defparam \Add1|adder|result_node|cs_buffer[1] .output_mode = "comb_only";
+defparam \Add1|adder|result_node|cs_buffer[1] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_E4
+flex10ke_lcell \LessThan0~1351 (
+// Equation(s):
+// \LessThan0~1351_combout  = \Mux6~94_combout  & !\Mux7~35_combout  & \PV~dataout [1] & \PV~dataout [2] # !\Mux6~94_combout  & (\PV~dataout [2] # !\Mux7~35_combout  & \PV~dataout [1])
+
+	.dataa(\Mux6~94_combout ),
+	.datab(\Mux7~35_combout ),
+	.datac(\PV~dataout [1]),
+	.datad(\PV~dataout [2]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan0~1351_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \LessThan0~1351 .clock_enable_mode = "false";
+defparam \LessThan0~1351 .lut_mask = "7510";
+defparam \LessThan0~1351 .operation_mode = "normal";
+defparam \LessThan0~1351 .output_mode = "comb_only";
+defparam \LessThan0~1351 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_E4
+flex10ke_lcell \LessThan0~1352 (
+// Equation(s):
+// \LessThan0~1352_combout  = !\Mux8~18_combout  & \PV~dataout [0] & (\Mux6~94_combout  $ !\PV~dataout [2])
+
+	.dataa(\Mux8~18_combout ),
+	.datab(\Mux6~94_combout ),
+	.datac(\PV~dataout [2]),
+	.datad(\PV~dataout [0]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan0~1352_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \LessThan0~1352 .clock_enable_mode = "false";
+defparam \LessThan0~1352 .lut_mask = "4100";
+defparam \LessThan0~1352 .operation_mode = "normal";
+defparam \LessThan0~1352 .output_mode = "comb_only";
+defparam \LessThan0~1352 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_E4
+flex10ke_lcell \LessThan0~1353 (
+// Equation(s):
+// \LessThan0~1353_combout  = \LessThan0~1351_combout  # \LessThan0~1352_combout  & (\Mux7~35_combout  $ !\PV~dataout [1])
+
+	.dataa(\Mux7~35_combout ),
+	.datab(\PV~dataout [1]),
+	.datac(\LessThan0~1352_combout ),
+	.datad(\LessThan0~1351_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan0~1353_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \LessThan0~1353 .clock_enable_mode = "false";
+defparam \LessThan0~1353 .lut_mask = "ff90";
+defparam \LessThan0~1353 .operation_mode = "normal";
+defparam \LessThan0~1353 .output_mode = "comb_only";
+defparam \LessThan0~1353 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at PIN_122
+flex10ke_io \PV[8]~I (
+	.datain(gnd),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(\PV~dataout [8]),
+	.padio(PV[8]));
+// synopsys translate_off
+defparam \PV[8]~I .feedback_mode = "from_pin";
+defparam \PV[8]~I .operation_mode = "input";
+defparam \PV[8]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_54
+flex10ke_io \cash_in[1]~I (
+	.datain(gnd),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(\cash_in~dataout [1]),
+	.padio(cash_in[1]));
+// synopsys translate_off
+defparam \cash_in[1]~I .feedback_mode = "from_pin";
+defparam \cash_in[1]~I .operation_mode = "input";
+defparam \cash_in[1]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_124
+flex10ke_io \cash_in[2]~I (
+	.datain(gnd),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(\cash_in~dataout [2]),
+	.padio(cash_in[2]));
+// synopsys translate_off
+defparam \cash_in[2]~I .feedback_mode = "from_pin";
+defparam \cash_in[2]~I .operation_mode = "input";
+defparam \cash_in[2]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at LC8_E10
+flex10ke_lcell \Mux18~12 (
+// Equation(s):
+// \Mux18~12_combout  = \cash_in~dataout [1] & \cash_in~dataout [2]
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\cash_in~dataout [1]),
+	.datad(\cash_in~dataout [2]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux18~12_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Mux18~12 .clock_enable_mode = "false";
+defparam \Mux18~12 .lut_mask = "f000";
+defparam \Mux18~12 .operation_mode = "normal";
+defparam \Mux18~12 .output_mode = "comb_only";
+defparam \Mux18~12 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_E10
+flex10ke_lcell \Tk_Cl[6]$latch (
+// Equation(s):
+// \Tk_Cl[6]$latch~combout  = \Mux18~12_combout  & \Tk_Cl[6]$latch~combout  # !\Mux18~12_combout  & (\cash_in~dataout [2])
+
+	.dataa(vcc),
+	.datab(\Mux18~12_combout ),
+	.datac(\Tk_Cl[6]$latch~combout ),
+	.datad(\cash_in~dataout [2]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Tk_Cl[6]$latch~combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Tk_Cl[6]$latch .clock_enable_mode = "false";
+defparam \Tk_Cl[6]$latch .lut_mask = "f3c0";
+defparam \Tk_Cl[6]$latch .operation_mode = "normal";
+defparam \Tk_Cl[6]$latch .output_mode = "comb_only";
+defparam \Tk_Cl[6]$latch .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at PIN_56
+flex10ke_io \cash_in[0]~I (
+	.datain(gnd),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(\cash_in~dataout [0]),
+	.padio(cash_in[0]));
+// synopsys translate_off
+defparam \cash_in[0]~I .feedback_mode = "from_pin";
+defparam \cash_in[0]~I .operation_mode = "input";
+defparam \cash_in[0]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at LC5_E36
+flex10ke_lcell \Mux17~12 (
+// Equation(s):
+// \Mux17~12_combout  = \cash_in~dataout [0] & \cash_in~dataout [2]
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\cash_in~dataout [0]),
+	.datad(\cash_in~dataout [2]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux17~12_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Mux17~12 .clock_enable_mode = "false";
+defparam \Mux17~12 .lut_mask = "f000";
+defparam \Mux17~12 .operation_mode = "normal";
+defparam \Mux17~12 .output_mode = "comb_only";
+defparam \Mux17~12 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_E36
+flex10ke_lcell \Tk_Cl[8]$latch (
+// Equation(s):
+// \Tk_Cl[8]$latch~combout  = \Mux18~12_combout  & \Tk_Cl[8]$latch~combout  # !\Mux18~12_combout  & (\Mux17~12_combout )
+
+	.dataa(vcc),
+	.datab(\Mux18~12_combout ),
+	.datac(\Tk_Cl[8]$latch~combout ),
+	.datad(\Mux17~12_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Tk_Cl[8]$latch~combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Tk_Cl[8]$latch .clock_enable_mode = "false";
+defparam \Tk_Cl[8]$latch .lut_mask = "f3c0";
+defparam \Tk_Cl[8]$latch .operation_mode = "normal";
+defparam \Tk_Cl[8]$latch .output_mode = "comb_only";
+defparam \Tk_Cl[8]$latch .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_E36
+flex10ke_lcell \Mux12~13 (
+// Equation(s):
+// \Mux12~13_combout  = !\cash_in~dataout [0] & \cash_in~dataout [1]
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\cash_in~dataout [0]),
+	.datad(\cash_in~dataout [1]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux12~13_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Mux12~13 .clock_enable_mode = "false";
+defparam \Mux12~13 .lut_mask = "0f00";
+defparam \Mux12~13 .operation_mode = "normal";
+defparam \Mux12~13 .output_mode = "comb_only";
+defparam \Mux12~13 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_E36
+flex10ke_lcell \Tk_Cl[3]$latch (
+// Equation(s):
+// \Tk_Cl[3]$latch~combout  = \Mux18~12_combout  & \Tk_Cl[3]$latch~combout  # !\Mux18~12_combout  & (\Mux12~13_combout )
+
+	.dataa(vcc),
+	.datab(\Mux18~12_combout ),
+	.datac(\Tk_Cl[3]$latch~combout ),
+	.datad(\Mux12~13_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Tk_Cl[3]$latch~combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Tk_Cl[3]$latch .clock_enable_mode = "false";
+defparam \Tk_Cl[3]$latch .lut_mask = "f3c0";
+defparam \Tk_Cl[3]$latch .operation_mode = "normal";
+defparam \Tk_Cl[3]$latch .output_mode = "comb_only";
+defparam \Tk_Cl[3]$latch .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_E36
+flex10ke_lcell \Equal2~73 (
+// Equation(s):
+// \Equal2~73_combout  = !\Tk_Cl[5]$latch~combout  & !\Tk_Cl[6]$latch~combout  & !\Tk_Cl[8]$latch~combout  & !\Tk_Cl[3]$latch~combout 
+
+	.dataa(\Tk_Cl[5]$latch~combout ),
+	.datab(\Tk_Cl[6]$latch~combout ),
+	.datac(\Tk_Cl[8]$latch~combout ),
+	.datad(\Tk_Cl[3]$latch~combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Equal2~73_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Equal2~73 .clock_enable_mode = "false";
+defparam \Equal2~73 .lut_mask = "0001";
+defparam \Equal2~73 .operation_mode = "normal";
+defparam \Equal2~73 .output_mode = "comb_only";
+defparam \Equal2~73 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_E12
+flex10ke_lcell \Mux6~93 (
+// Equation(s):
+// \Mux6~93_combout  = !\cash_in~dataout [1] & (\cash_in~dataout [0] # \cash_in~dataout [2])
+
+	.dataa(vcc),
+	.datab(\cash_in~dataout [1]),
+	.datac(\cash_in~dataout [0]),
+	.datad(\cash_in~dataout [2]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux6~93_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Mux6~93 .clock_enable_mode = "false";
+defparam \Mux6~93 .lut_mask = "3330";
+defparam \Mux6~93 .operation_mode = "normal";
+defparam \Mux6~93 .output_mode = "comb_only";
+defparam \Mux6~93 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_E7
+flex10ke_lcell \Tk_Cl[2]$latch (
+// Equation(s):
+// \Tk_Cl[2]$latch~combout  = \Mux18~12_combout  & \Tk_Cl[2]$latch~combout  # !\Mux18~12_combout  & (\Mux6~93_combout )
+
+	.dataa(vcc),
+	.datab(\Mux18~12_combout ),
+	.datac(\Tk_Cl[2]$latch~combout ),
+	.datad(\Mux6~93_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Tk_Cl[2]$latch~combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Tk_Cl[2]$latch .clock_enable_mode = "false";
+defparam \Tk_Cl[2]$latch .lut_mask = "f3c0";
+defparam \Tk_Cl[2]$latch .operation_mode = "normal";
+defparam \Tk_Cl[2]$latch .output_mode = "comb_only";
+defparam \Tk_Cl[2]$latch .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_E10
+flex10ke_lcell \Tk_Cl[1]$latch (
+// Equation(s):
+// \Tk_Cl[1]$latch~combout  = \Mux18~12_combout  & \Tk_Cl[1]$latch~combout  # !\Mux18~12_combout  & (\cash_in~dataout [1])
+
+	.dataa(vcc),
+	.datab(\Mux18~12_combout ),
+	.datac(\Tk_Cl[1]$latch~combout ),
+	.datad(\cash_in~dataout [1]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Tk_Cl[1]$latch~combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Tk_Cl[1]$latch .clock_enable_mode = "false";
+defparam \Tk_Cl[1]$latch .lut_mask = "f3c0";
+defparam \Tk_Cl[1]$latch .operation_mode = "normal";
+defparam \Tk_Cl[1]$latch .output_mode = "comb_only";
+defparam \Tk_Cl[1]$latch .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_E10
+flex10ke_lcell \Mux9~14 (
+// Equation(s):
+// \Mux9~14_combout  = !\cash_in~dataout [1] & !\cash_in~dataout [2] & \cash_in~dataout [0]
+
+	.dataa(vcc),
+	.datab(\cash_in~dataout [1]),
+	.datac(\cash_in~dataout [2]),
+	.datad(\cash_in~dataout [0]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux9~14_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Mux9~14 .clock_enable_mode = "false";
+defparam \Mux9~14 .lut_mask = "0300";
+defparam \Mux9~14 .operation_mode = "normal";
+defparam \Mux9~14 .output_mode = "comb_only";
+defparam \Mux9~14 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_E10
+flex10ke_lcell \Tk_Cl[0]$latch (
+// Equation(s):
+// \Tk_Cl[0]$latch~combout  = \Mux18~12_combout  & \Tk_Cl[0]$latch~combout  # !\Mux18~12_combout  & (\Mux9~14_combout )
+
+	.dataa(vcc),
+	.datab(\Mux18~12_combout ),
+	.datac(\Tk_Cl[0]$latch~combout ),
+	.datad(\Mux9~14_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Tk_Cl[0]$latch~combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Tk_Cl[0]$latch .clock_enable_mode = "false";
+defparam \Tk_Cl[0]$latch .lut_mask = "f3c0";
+defparam \Tk_Cl[0]$latch .operation_mode = "normal";
+defparam \Tk_Cl[0]$latch .output_mode = "comb_only";
+defparam \Tk_Cl[0]$latch .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_E7
+flex10ke_lcell \Equal2~72 (
+// Equation(s):
+// \Equal2~72_combout  = !\Tk_Cl[4]$latch~combout  & !\Tk_Cl[2]$latch~combout  & !\Tk_Cl[1]$latch~combout  & !\Tk_Cl[0]$latch~combout 
+
+	.dataa(\Tk_Cl[4]$latch~combout ),
+	.datab(\Tk_Cl[2]$latch~combout ),
+	.datac(\Tk_Cl[1]$latch~combout ),
+	.datad(\Tk_Cl[0]$latch~combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Equal2~72_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Equal2~72 .clock_enable_mode = "false";
+defparam \Equal2~72 .lut_mask = "0001";
+defparam \Equal2~72 .operation_mode = "normal";
+defparam \Equal2~72 .output_mode = "comb_only";
+defparam \Equal2~72 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_E7
+flex10ke_lcell \Add3|adder|result_node|cs_buffer[0] (
+// Equation(s):
+// \Add3|adder|result_node|cs_buffer [0] = \MV[0]~reg0_regout  $ \Tk_Cl[0]$latch~combout 
+// \Add3|adder|result_node|cout [0] = CARRY(\MV[0]~reg0_regout  & \Tk_Cl[0]$latch~combout )
+
+	.dataa(\MV[0]~reg0_regout ),
+	.datab(\Tk_Cl[0]$latch~combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add3|adder|result_node|cs_buffer [0]),
+	.regout(),
+	.cout(\Add3|adder|result_node|cout [0]),
+	.cascout());
+// synopsys translate_off
+defparam \Add3|adder|result_node|cs_buffer[0] .clock_enable_mode = "false";
+defparam \Add3|adder|result_node|cs_buffer[0] .lut_mask = "6688";
+defparam \Add3|adder|result_node|cs_buffer[0] .operation_mode = "arithmetic";
+defparam \Add3|adder|result_node|cs_buffer[0] .output_mode = "comb_only";
+defparam \Add3|adder|result_node|cs_buffer[0] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_E7
+flex10ke_lcell \Add3|adder|result_node|cs_buffer[1] (
+// Equation(s):
+// \Add3|adder|result_node|cs_buffer [1] = \Tk_Cl[1]$latch~combout  $ \MV[1]~reg0_regout  $ \Add3|adder|result_node|cout [0]
+// \Add3|adder|result_node|cout [1] = CARRY(\Tk_Cl[1]$latch~combout  & (\MV[1]~reg0_regout  # \Add3|adder|result_node|cout [0]) # !\Tk_Cl[1]$latch~combout  & \MV[1]~reg0_regout  & \Add3|adder|result_node|cout [0])
+
+	.dataa(\Tk_Cl[1]$latch~combout ),
+	.datab(\MV[1]~reg0_regout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add3|adder|result_node|cout [0]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add3|adder|result_node|cs_buffer [1]),
+	.regout(),
+	.cout(\Add3|adder|result_node|cout [1]),
+	.cascout());
+// synopsys translate_off
+defparam \Add3|adder|result_node|cs_buffer[1] .cin_used = "true";
+defparam \Add3|adder|result_node|cs_buffer[1] .clock_enable_mode = "false";
+defparam \Add3|adder|result_node|cs_buffer[1] .lut_mask = "96e8";
+defparam \Add3|adder|result_node|cs_buffer[1] .operation_mode = "arithmetic";
+defparam \Add3|adder|result_node|cs_buffer[1] .output_mode = "comb_only";
+defparam \Add3|adder|result_node|cs_buffer[1] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at PIN_126
+flex10ke_io \Reset~I (
+	.datain(gnd),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(\Reset~dataout ),
+	.padio(Reset));
+// synopsys translate_off
+defparam \Reset~I .feedback_mode = "from_pin";
+defparam \Reset~I .operation_mode = "input";
+defparam \Reset~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_55
+flex10ke_io \Clock~I (
+	.datain(gnd),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(\Clock~dataout ),
+	.padio(Clock));
+// synopsys translate_off
+defparam \Clock~I .feedback_mode = "from_pin";
+defparam \Clock~I .operation_mode = "input";
+defparam \Clock~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at LC3_E2
+flex10ke_lcell \MV[1]~reg0 (
+// Equation(s):
+// \MV[1]~reg0_regout  = DFFEA(!\purchase~39_combout  & \Add3|adder|result_node|cs_buffer [1] & (!\Equal2~72_combout  # !\Equal2~73_combout ), GLOBAL(\Clock~dataout ), !GLOBAL(\Reset~dataout ), , , , )
+
+	.dataa(\purchase~39_combout ),
+	.datab(\Equal2~73_combout ),
+	.datac(\Equal2~72_combout ),
+	.datad(\Add3|adder|result_node|cs_buffer [1]),
+	.aclr(\Reset~dataout ),
+	.aload(gnd),
+	.clk(\Clock~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\MV[1]~reg0_regout ),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \MV[1]~reg0 .clock_enable_mode = "false";
+defparam \MV[1]~reg0 .lut_mask = "1500";
+defparam \MV[1]~reg0 .operation_mode = "normal";
+defparam \MV[1]~reg0 .output_mode = "reg_only";
+defparam \MV[1]~reg0 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_E7
+flex10ke_lcell \Add3|adder|result_node|cs_buffer[2] (
+// Equation(s):
+// \Add3|adder|result_node|cs_buffer [2] = \Tk_Cl[2]$latch~combout  $ \MV[2]~reg0_regout  $ \Add3|adder|result_node|cout [1]
+// \Add3|adder|result_node|cout [2] = CARRY(\Tk_Cl[2]$latch~combout  & (\MV[2]~reg0_regout  # \Add3|adder|result_node|cout [1]) # !\Tk_Cl[2]$latch~combout  & \MV[2]~reg0_regout  & \Add3|adder|result_node|cout [1])
+
+	.dataa(\Tk_Cl[2]$latch~combout ),
+	.datab(\MV[2]~reg0_regout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add3|adder|result_node|cout [1]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add3|adder|result_node|cs_buffer [2]),
+	.regout(),
+	.cout(\Add3|adder|result_node|cout [2]),
+	.cascout());
+// synopsys translate_off
+defparam \Add3|adder|result_node|cs_buffer[2] .cin_used = "true";
+defparam \Add3|adder|result_node|cs_buffer[2] .clock_enable_mode = "false";
+defparam \Add3|adder|result_node|cs_buffer[2] .lut_mask = "96e8";
+defparam \Add3|adder|result_node|cs_buffer[2] .operation_mode = "arithmetic";
+defparam \Add3|adder|result_node|cs_buffer[2] .output_mode = "comb_only";
+defparam \Add3|adder|result_node|cs_buffer[2] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_E2
+flex10ke_lcell \MV[2]~reg0 (
+// Equation(s):
+// \MV[2]~reg0_regout  = DFFEA(!\purchase~39_combout  & \Add3|adder|result_node|cs_buffer [2] & (!\Equal2~72_combout  # !\Equal2~73_combout ), GLOBAL(\Clock~dataout ), !GLOBAL(\Reset~dataout ), , , , )
+
+	.dataa(\purchase~39_combout ),
+	.datab(\Equal2~73_combout ),
+	.datac(\Equal2~72_combout ),
+	.datad(\Add3|adder|result_node|cs_buffer [2]),
+	.aclr(\Reset~dataout ),
+	.aload(gnd),
+	.clk(\Clock~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\MV[2]~reg0_regout ),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \MV[2]~reg0 .clock_enable_mode = "false";
+defparam \MV[2]~reg0 .lut_mask = "1500";
+defparam \MV[2]~reg0 .operation_mode = "normal";
+defparam \MV[2]~reg0 .output_mode = "reg_only";
+defparam \MV[2]~reg0 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_E7
+flex10ke_lcell \Add3|adder|result_node|cs_buffer[3] (
+// Equation(s):
+// \Add3|adder|result_node|cs_buffer [3] = \Tk_Cl[3]$latch~combout  $ \MV[3]~reg0_regout  $ \Add3|adder|result_node|cout [2]
+// \Add3|adder|result_node|cout [3] = CARRY(\Tk_Cl[3]$latch~combout  & (\MV[3]~reg0_regout  # \Add3|adder|result_node|cout [2]) # !\Tk_Cl[3]$latch~combout  & \MV[3]~reg0_regout  & \Add3|adder|result_node|cout [2])
+
+	.dataa(\Tk_Cl[3]$latch~combout ),
+	.datab(\MV[3]~reg0_regout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add3|adder|result_node|cout [2]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add3|adder|result_node|cs_buffer [3]),
+	.regout(),
+	.cout(\Add3|adder|result_node|cout [3]),
+	.cascout());
+// synopsys translate_off
+defparam \Add3|adder|result_node|cs_buffer[3] .cin_used = "true";
+defparam \Add3|adder|result_node|cs_buffer[3] .clock_enable_mode = "false";
+defparam \Add3|adder|result_node|cs_buffer[3] .lut_mask = "96e8";
+defparam \Add3|adder|result_node|cs_buffer[3] .operation_mode = "arithmetic";
+defparam \Add3|adder|result_node|cs_buffer[3] .output_mode = "comb_only";
+defparam \Add3|adder|result_node|cs_buffer[3] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_E2
+flex10ke_lcell \MV[3]~reg0 (
+// Equation(s):
+// \MV[3]~reg0_regout  = DFFEA(!\purchase~39_combout  & \Add3|adder|result_node|cs_buffer [3] & (!\Equal2~72_combout  # !\Equal2~73_combout ), GLOBAL(\Clock~dataout ), !GLOBAL(\Reset~dataout ), , , , )
+
+	.dataa(\purchase~39_combout ),
+	.datab(\Equal2~73_combout ),
+	.datac(\Equal2~72_combout ),
+	.datad(\Add3|adder|result_node|cs_buffer [3]),
+	.aclr(\Reset~dataout ),
+	.aload(gnd),
+	.clk(\Clock~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\MV[3]~reg0_regout ),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \MV[3]~reg0 .clock_enable_mode = "false";
+defparam \MV[3]~reg0 .lut_mask = "1500";
+defparam \MV[3]~reg0 .operation_mode = "normal";
+defparam \MV[3]~reg0 .output_mode = "reg_only";
+defparam \MV[3]~reg0 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_E7
+flex10ke_lcell \Add3|adder|result_node|cs_buffer[4] (
+// Equation(s):
+// \Add3|adder|result_node|cs_buffer [4] = \Tk_Cl[4]$latch~combout  $ \MV[4]~reg0_regout  $ \Add3|adder|result_node|cout [3]
+// \Add3|adder|result_node|cout [4] = CARRY(\Tk_Cl[4]$latch~combout  & (\MV[4]~reg0_regout  # \Add3|adder|result_node|cout [3]) # !\Tk_Cl[4]$latch~combout  & \MV[4]~reg0_regout  & \Add3|adder|result_node|cout [3])
+
+	.dataa(\Tk_Cl[4]$latch~combout ),
+	.datab(\MV[4]~reg0_regout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add3|adder|result_node|cout [3]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add3|adder|result_node|cs_buffer [4]),
+	.regout(),
+	.cout(\Add3|adder|result_node|cout [4]),
+	.cascout());
+// synopsys translate_off
+defparam \Add3|adder|result_node|cs_buffer[4] .cin_used = "true";
+defparam \Add3|adder|result_node|cs_buffer[4] .clock_enable_mode = "false";
+defparam \Add3|adder|result_node|cs_buffer[4] .lut_mask = "96e8";
+defparam \Add3|adder|result_node|cs_buffer[4] .operation_mode = "arithmetic";
+defparam \Add3|adder|result_node|cs_buffer[4] .output_mode = "comb_only";
+defparam \Add3|adder|result_node|cs_buffer[4] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_E2
+flex10ke_lcell \MV[4]~reg0 (
+// Equation(s):
+// \MV[4]~reg0_regout  = DFFEA(!\purchase~39_combout  & \Add3|adder|result_node|cs_buffer [4] & (!\Equal2~72_combout  # !\Equal2~73_combout ), GLOBAL(\Clock~dataout ), !GLOBAL(\Reset~dataout ), , , , )
+
+	.dataa(\purchase~39_combout ),
+	.datab(\Equal2~73_combout ),
+	.datac(\Equal2~72_combout ),
+	.datad(\Add3|adder|result_node|cs_buffer [4]),
+	.aclr(\Reset~dataout ),
+	.aload(gnd),
+	.clk(\Clock~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\MV[4]~reg0_regout ),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \MV[4]~reg0 .clock_enable_mode = "false";
+defparam \MV[4]~reg0 .lut_mask = "1500";
+defparam \MV[4]~reg0 .operation_mode = "normal";
+defparam \MV[4]~reg0 .output_mode = "reg_only";
+defparam \MV[4]~reg0 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_E9
+flex10ke_lcell \Add3|adder|result_node|cs_buffer[5] (
+// Equation(s):
+// \Add3|adder|result_node|cs_buffer [5] = \Tk_Cl[5]$latch~combout  $ \MV[5]~reg0_regout  $ \Add3|adder|result_node|cout [4]
+// \Add3|adder|result_node|cout [5] = CARRY(\Tk_Cl[5]$latch~combout  & (\MV[5]~reg0_regout  # \Add3|adder|result_node|cout [4]) # !\Tk_Cl[5]$latch~combout  & \MV[5]~reg0_regout  & \Add3|adder|result_node|cout [4])
+
+	.dataa(\Tk_Cl[5]$latch~combout ),
+	.datab(\MV[5]~reg0_regout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add3|adder|result_node|cout [4]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add3|adder|result_node|cs_buffer [5]),
+	.regout(),
+	.cout(\Add3|adder|result_node|cout [5]),
+	.cascout());
+// synopsys translate_off
+defparam \Add3|adder|result_node|cs_buffer[5] .cin_used = "true";
+defparam \Add3|adder|result_node|cs_buffer[5] .clock_enable_mode = "false";
+defparam \Add3|adder|result_node|cs_buffer[5] .lut_mask = "96e8";
+defparam \Add3|adder|result_node|cs_buffer[5] .operation_mode = "arithmetic";
+defparam \Add3|adder|result_node|cs_buffer[5] .output_mode = "comb_only";
+defparam \Add3|adder|result_node|cs_buffer[5] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_E5
+flex10ke_lcell \MV[5]~reg0 (
+// Equation(s):
+// \MV[5]~reg0_regout  = DFFEA(!\purchase~39_combout  & \Add3|adder|result_node|cs_buffer [5] & (!\Equal2~72_combout  # !\Equal2~73_combout ), GLOBAL(\Clock~dataout ), !GLOBAL(\Reset~dataout ), , , , )
+
+	.dataa(\purchase~39_combout ),
+	.datab(\Equal2~73_combout ),
+	.datac(\Equal2~72_combout ),
+	.datad(\Add3|adder|result_node|cs_buffer [5]),
+	.aclr(\Reset~dataout ),
+	.aload(gnd),
+	.clk(\Clock~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\MV[5]~reg0_regout ),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \MV[5]~reg0 .clock_enable_mode = "false";
+defparam \MV[5]~reg0 .lut_mask = "1500";
+defparam \MV[5]~reg0 .operation_mode = "normal";
+defparam \MV[5]~reg0 .output_mode = "reg_only";
+defparam \MV[5]~reg0 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_E9
+flex10ke_lcell \Add3|adder|result_node|cs_buffer[6] (
+// Equation(s):
+// \Add3|adder|result_node|cs_buffer [6] = \Tk_Cl[6]$latch~combout  $ \MV[6]~reg0_regout  $ \Add3|adder|result_node|cout [5]
+// \Add3|adder|result_node|cout [6] = CARRY(\Tk_Cl[6]$latch~combout  & (\MV[6]~reg0_regout  # \Add3|adder|result_node|cout [5]) # !\Tk_Cl[6]$latch~combout  & \MV[6]~reg0_regout  & \Add3|adder|result_node|cout [5])
+
+	.dataa(\Tk_Cl[6]$latch~combout ),
+	.datab(\MV[6]~reg0_regout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add3|adder|result_node|cout [5]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add3|adder|result_node|cs_buffer [6]),
+	.regout(),
+	.cout(\Add3|adder|result_node|cout [6]),
+	.cascout());
+// synopsys translate_off
+defparam \Add3|adder|result_node|cs_buffer[6] .cin_used = "true";
+defparam \Add3|adder|result_node|cs_buffer[6] .clock_enable_mode = "false";
+defparam \Add3|adder|result_node|cs_buffer[6] .lut_mask = "96e8";
+defparam \Add3|adder|result_node|cs_buffer[6] .operation_mode = "arithmetic";
+defparam \Add3|adder|result_node|cs_buffer[6] .output_mode = "comb_only";
+defparam \Add3|adder|result_node|cs_buffer[6] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_E9
+flex10ke_lcell \MV[6]~reg0 (
+// Equation(s):
+// \MV[6]~reg0_regout  = DFFEA(!\purchase~39_combout  & \Add3|adder|result_node|cs_buffer [6] & (!\Equal2~72_combout  # !\Equal2~73_combout ), GLOBAL(\Clock~dataout ), !GLOBAL(\Reset~dataout ), , , , )
+
+	.dataa(\purchase~39_combout ),
+	.datab(\Equal2~73_combout ),
+	.datac(\Equal2~72_combout ),
+	.datad(\Add3|adder|result_node|cs_buffer [6]),
+	.aclr(\Reset~dataout ),
+	.aload(gnd),
+	.clk(\Clock~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\MV[6]~reg0_regout ),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \MV[6]~reg0 .clock_enable_mode = "false";
+defparam \MV[6]~reg0 .lut_mask = "1500";
+defparam \MV[6]~reg0 .operation_mode = "normal";
+defparam \MV[6]~reg0 .output_mode = "reg_only";
+defparam \MV[6]~reg0 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_E9
+flex10ke_lcell \Add3|adder|result_node|cs_buffer[7] (
+// Equation(s):
+// \Add3|adder|result_node|cs_buffer [7] = \Tk_Cl[8]$latch~combout  $ \MV[7]~reg0_regout  $ \Add3|adder|result_node|cout [6]
+// \Add3|adder|result_node|cout [7] = CARRY(\Tk_Cl[8]$latch~combout  & (\MV[7]~reg0_regout  # \Add3|adder|result_node|cout [6]) # !\Tk_Cl[8]$latch~combout  & \MV[7]~reg0_regout  & \Add3|adder|result_node|cout [6])
+
+	.dataa(\Tk_Cl[8]$latch~combout ),
+	.datab(\MV[7]~reg0_regout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add3|adder|result_node|cout [6]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add3|adder|result_node|cs_buffer [7]),
+	.regout(),
+	.cout(\Add3|adder|result_node|cout [7]),
+	.cascout());
+// synopsys translate_off
+defparam \Add3|adder|result_node|cs_buffer[7] .cin_used = "true";
+defparam \Add3|adder|result_node|cs_buffer[7] .clock_enable_mode = "false";
+defparam \Add3|adder|result_node|cs_buffer[7] .lut_mask = "96e8";
+defparam \Add3|adder|result_node|cs_buffer[7] .operation_mode = "arithmetic";
+defparam \Add3|adder|result_node|cs_buffer[7] .output_mode = "comb_only";
+defparam \Add3|adder|result_node|cs_buffer[7] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_E2
+flex10ke_lcell \MV[7]~reg0 (
+// Equation(s):
+// \MV[7]~reg0_regout  = DFFEA(!\purchase~39_combout  & \Add3|adder|result_node|cs_buffer [7] & (!\Equal2~72_combout  # !\Equal2~73_combout ), GLOBAL(\Clock~dataout ), !GLOBAL(\Reset~dataout ), , , , )
+
+	.dataa(\purchase~39_combout ),
+	.datab(\Equal2~73_combout ),
+	.datac(\Equal2~72_combout ),
+	.datad(\Add3|adder|result_node|cs_buffer [7]),
+	.aclr(\Reset~dataout ),
+	.aload(gnd),
+	.clk(\Clock~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\MV[7]~reg0_regout ),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \MV[7]~reg0 .clock_enable_mode = "false";
+defparam \MV[7]~reg0 .lut_mask = "1500";
+defparam \MV[7]~reg0 .operation_mode = "normal";
+defparam \MV[7]~reg0 .output_mode = "reg_only";
+defparam \MV[7]~reg0 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_E9
+flex10ke_lcell \Add3|adder|result_node|cs_buffer[8] (
+// Equation(s):
+// \Add3|adder|result_node|cs_buffer [8] = \Tk_Cl[8]$latch~combout  $ \MV[8]~reg0_regout  $ \Add3|adder|result_node|cout [7]
+// \Add3|adder|result_node|cout [8] = CARRY(\Tk_Cl[8]$latch~combout  & (\MV[8]~reg0_regout  # \Add3|adder|result_node|cout [7]) # !\Tk_Cl[8]$latch~combout  & \MV[8]~reg0_regout  & \Add3|adder|result_node|cout [7])
+
+	.dataa(\Tk_Cl[8]$latch~combout ),
+	.datab(\MV[8]~reg0_regout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add3|adder|result_node|cout [7]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add3|adder|result_node|cs_buffer [8]),
+	.regout(),
+	.cout(\Add3|adder|result_node|cout [8]),
+	.cascout());
+// synopsys translate_off
+defparam \Add3|adder|result_node|cs_buffer[8] .cin_used = "true";
+defparam \Add3|adder|result_node|cs_buffer[8] .clock_enable_mode = "false";
+defparam \Add3|adder|result_node|cs_buffer[8] .lut_mask = "96e8";
+defparam \Add3|adder|result_node|cs_buffer[8] .operation_mode = "arithmetic";
+defparam \Add3|adder|result_node|cs_buffer[8] .output_mode = "comb_only";
+defparam \Add3|adder|result_node|cs_buffer[8] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_E2
+flex10ke_lcell \MV[8]~reg0 (
+// Equation(s):
+// \MV[8]~reg0_regout  = DFFEA(!\purchase~39_combout  & \Add3|adder|result_node|cs_buffer [8] & (!\Equal2~72_combout  # !\Equal2~73_combout ), GLOBAL(\Clock~dataout ), !GLOBAL(\Reset~dataout ), , , , )
+
+	.dataa(\purchase~39_combout ),
+	.datab(\Equal2~73_combout ),
+	.datac(\Equal2~72_combout ),
+	.datad(\Add3|adder|result_node|cs_buffer [8]),
+	.aclr(\Reset~dataout ),
+	.aload(gnd),
+	.clk(\Clock~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\MV[8]~reg0_regout ),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \MV[8]~reg0 .clock_enable_mode = "false";
+defparam \MV[8]~reg0 .lut_mask = "1500";
+defparam \MV[8]~reg0 .operation_mode = "normal";
+defparam \MV[8]~reg0 .output_mode = "reg_only";
+defparam \MV[8]~reg0 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_E10
+flex10ke_lcell \Mux8~18 (
+// Equation(s):
+// \Mux8~18_combout  = \cash_in~dataout [1] & (\cash_in~dataout [2] & \Tk_Cl[0]$latch~combout ) # !\cash_in~dataout [1] & \cash_in~dataout [0] & !\cash_in~dataout [2]
+
+	.dataa(\cash_in~dataout [0]),
+	.datab(\cash_in~dataout [1]),
+	.datac(\cash_in~dataout [2]),
+	.datad(\Tk_Cl[0]$latch~combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux8~18_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Mux8~18 .clock_enable_mode = "false";
+defparam \Mux8~18 .lut_mask = "c202";
+defparam \Mux8~18 .operation_mode = "normal";
+defparam \Mux8~18 .output_mode = "comb_only";
+defparam \Mux8~18 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_E1
+flex10ke_lcell \Add1|adder|result_node|cs_buffer[0] (
+// Equation(s):
+// \Add1|adder|result_node|cs_buffer [0] = \MV[0]~reg0_regout  $ \Mux8~18_combout 
+// \Add1|adder|result_node|cout [0] = CARRY(\MV[0]~reg0_regout  & \Mux8~18_combout )
+
+	.dataa(\MV[0]~reg0_regout ),
+	.datab(\Mux8~18_combout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add1|adder|result_node|cs_buffer [0]),
+	.regout(),
+	.cout(\Add1|adder|result_node|cout [0]),
+	.cascout());
+// synopsys translate_off
+defparam \Add1|adder|result_node|cs_buffer[0] .clock_enable_mode = "false";
+defparam \Add1|adder|result_node|cs_buffer[0] .lut_mask = "6688";
+defparam \Add1|adder|result_node|cs_buffer[0] .operation_mode = "arithmetic";
+defparam \Add1|adder|result_node|cs_buffer[0] .output_mode = "comb_only";
+defparam \Add1|adder|result_node|cs_buffer[0] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_E1
+flex10ke_lcell \Add1|adder|result_node|cs_buffer[2] (
+// Equation(s):
+// \Add1|adder|result_node|cs_buffer [2] = \Mux6~94_combout  $ \MV[2]~reg0_regout  $ \Add1|adder|result_node|cout [1]
+// \Add1|adder|result_node|cout [2] = CARRY(\Mux6~94_combout  & (\MV[2]~reg0_regout  # \Add1|adder|result_node|cout [1]) # !\Mux6~94_combout  & \MV[2]~reg0_regout  & \Add1|adder|result_node|cout [1])
+
+	.dataa(\Mux6~94_combout ),
+	.datab(\MV[2]~reg0_regout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add1|adder|result_node|cout [1]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add1|adder|result_node|cs_buffer [2]),
+	.regout(),
+	.cout(\Add1|adder|result_node|cout [2]),
+	.cascout());
+// synopsys translate_off
+defparam \Add1|adder|result_node|cs_buffer[2] .cin_used = "true";
+defparam \Add1|adder|result_node|cs_buffer[2] .clock_enable_mode = "false";
+defparam \Add1|adder|result_node|cs_buffer[2] .lut_mask = "96e8";
+defparam \Add1|adder|result_node|cs_buffer[2] .operation_mode = "arithmetic";
+defparam \Add1|adder|result_node|cs_buffer[2] .output_mode = "comb_only";
+defparam \Add1|adder|result_node|cs_buffer[2] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_E1
+flex10ke_lcell \Add1|adder|result_node|cs_buffer[3] (
+// Equation(s):
+// \Add1|adder|result_node|cs_buffer [3] = \Mux5~62_combout  $ \MV[3]~reg0_regout  $ \Add1|adder|result_node|cout [2]
+// \Add1|adder|result_node|cout [3] = CARRY(\Mux5~62_combout  & (\MV[3]~reg0_regout  # \Add1|adder|result_node|cout [2]) # !\Mux5~62_combout  & \MV[3]~reg0_regout  & \Add1|adder|result_node|cout [2])
+
+	.dataa(\Mux5~62_combout ),
+	.datab(\MV[3]~reg0_regout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add1|adder|result_node|cout [2]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add1|adder|result_node|cs_buffer [3]),
+	.regout(),
+	.cout(\Add1|adder|result_node|cout [3]),
+	.cascout());
+// synopsys translate_off
+defparam \Add1|adder|result_node|cs_buffer[3] .cin_used = "true";
+defparam \Add1|adder|result_node|cs_buffer[3] .clock_enable_mode = "false";
+defparam \Add1|adder|result_node|cs_buffer[3] .lut_mask = "96e8";
+defparam \Add1|adder|result_node|cs_buffer[3] .operation_mode = "arithmetic";
+defparam \Add1|adder|result_node|cs_buffer[3] .output_mode = "comb_only";
+defparam \Add1|adder|result_node|cs_buffer[3] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_E1
+flex10ke_lcell \Add1|adder|result_node|cs_buffer[4] (
+// Equation(s):
+// \Add1|adder|result_node|cs_buffer [4] = \Mux4~100_combout  $ \MV[4]~reg0_regout  $ \Add1|adder|result_node|cout [3]
+// \Add1|adder|result_node|cout [4] = CARRY(\Mux4~100_combout  & (\MV[4]~reg0_regout  # \Add1|adder|result_node|cout [3]) # !\Mux4~100_combout  & \MV[4]~reg0_regout  & \Add1|adder|result_node|cout [3])
+
+	.dataa(\Mux4~100_combout ),
+	.datab(\MV[4]~reg0_regout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add1|adder|result_node|cout [3]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add1|adder|result_node|cs_buffer [4]),
+	.regout(),
+	.cout(\Add1|adder|result_node|cout [4]),
+	.cascout());
+// synopsys translate_off
+defparam \Add1|adder|result_node|cs_buffer[4] .cin_used = "true";
+defparam \Add1|adder|result_node|cs_buffer[4] .clock_enable_mode = "false";
+defparam \Add1|adder|result_node|cs_buffer[4] .lut_mask = "96e8";
+defparam \Add1|adder|result_node|cs_buffer[4] .operation_mode = "arithmetic";
+defparam \Add1|adder|result_node|cs_buffer[4] .output_mode = "comb_only";
+defparam \Add1|adder|result_node|cs_buffer[4] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_E3
+flex10ke_lcell \Add1|adder|result_node|cs_buffer[5] (
+// Equation(s):
+// \Add1|adder|result_node|cs_buffer [5] = \Mux3~91_combout  $ \MV[5]~reg0_regout  $ \Add1|adder|result_node|cout [4]
+// \Add1|adder|result_node|cout [5] = CARRY(\Mux3~91_combout  & (\MV[5]~reg0_regout  # \Add1|adder|result_node|cout [4]) # !\Mux3~91_combout  & \MV[5]~reg0_regout  & \Add1|adder|result_node|cout [4])
+
+	.dataa(\Mux3~91_combout ),
+	.datab(\MV[5]~reg0_regout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add1|adder|result_node|cout [4]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add1|adder|result_node|cs_buffer [5]),
+	.regout(),
+	.cout(\Add1|adder|result_node|cout [5]),
+	.cascout());
+// synopsys translate_off
+defparam \Add1|adder|result_node|cs_buffer[5] .cin_used = "true";
+defparam \Add1|adder|result_node|cs_buffer[5] .clock_enable_mode = "false";
+defparam \Add1|adder|result_node|cs_buffer[5] .lut_mask = "96e8";
+defparam \Add1|adder|result_node|cs_buffer[5] .operation_mode = "arithmetic";
+defparam \Add1|adder|result_node|cs_buffer[5] .output_mode = "comb_only";
+defparam \Add1|adder|result_node|cs_buffer[5] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_E3
+flex10ke_lcell \Add1|adder|result_node|cs_buffer[6] (
+// Equation(s):
+// \Add1|adder|result_node|cs_buffer [6] = \Mux2~35_combout  $ \MV[6]~reg0_regout  $ \Add1|adder|result_node|cout [5]
+// \Add1|adder|result_node|cout [6] = CARRY(\Mux2~35_combout  & (\MV[6]~reg0_regout  # \Add1|adder|result_node|cout [5]) # !\Mux2~35_combout  & \MV[6]~reg0_regout  & \Add1|adder|result_node|cout [5])
+
+	.dataa(\Mux2~35_combout ),
+	.datab(\MV[6]~reg0_regout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add1|adder|result_node|cout [5]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add1|adder|result_node|cs_buffer [6]),
+	.regout(),
+	.cout(\Add1|adder|result_node|cout [6]),
+	.cascout());
+// synopsys translate_off
+defparam \Add1|adder|result_node|cs_buffer[6] .cin_used = "true";
+defparam \Add1|adder|result_node|cs_buffer[6] .clock_enable_mode = "false";
+defparam \Add1|adder|result_node|cs_buffer[6] .lut_mask = "96e8";
+defparam \Add1|adder|result_node|cs_buffer[6] .operation_mode = "arithmetic";
+defparam \Add1|adder|result_node|cs_buffer[6] .output_mode = "comb_only";
+defparam \Add1|adder|result_node|cs_buffer[6] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_E3
+flex10ke_lcell \Add1|adder|result_node|cs_buffer[7] (
+// Equation(s):
+// \Add1|adder|result_node|cs_buffer [7] = \Mux0~63_combout  $ \MV[7]~reg0_regout  $ \Add1|adder|result_node|cout [6]
+// \Add1|adder|result_node|cout [7] = CARRY(\Mux0~63_combout  & (\MV[7]~reg0_regout  # \Add1|adder|result_node|cout [6]) # !\Mux0~63_combout  & \MV[7]~reg0_regout  & \Add1|adder|result_node|cout [6])
+
+	.dataa(\Mux0~63_combout ),
+	.datab(\MV[7]~reg0_regout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add1|adder|result_node|cout [6]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add1|adder|result_node|cs_buffer [7]),
+	.regout(),
+	.cout(\Add1|adder|result_node|cout [7]),
+	.cascout());
+// synopsys translate_off
+defparam \Add1|adder|result_node|cs_buffer[7] .cin_used = "true";
+defparam \Add1|adder|result_node|cs_buffer[7] .clock_enable_mode = "false";
+defparam \Add1|adder|result_node|cs_buffer[7] .lut_mask = "96e8";
+defparam \Add1|adder|result_node|cs_buffer[7] .operation_mode = "arithmetic";
+defparam \Add1|adder|result_node|cs_buffer[7] .output_mode = "comb_only";
+defparam \Add1|adder|result_node|cs_buffer[7] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_E3
+flex10ke_lcell \Add1|adder|result_node|cs_buffer[8] (
+// Equation(s):
+// \Add1|adder|result_node|cs_buffer [8] = \Mux0~63_combout  $ \MV[8]~reg0_regout  $ \Add1|adder|result_node|cout [7]
+// \Add1|adder|result_node|cout [8] = CARRY(\Mux0~63_combout  & (\MV[8]~reg0_regout  # \Add1|adder|result_node|cout [7]) # !\Mux0~63_combout  & \MV[8]~reg0_regout  & \Add1|adder|result_node|cout [7])
+
+	.dataa(\Mux0~63_combout ),
+	.datab(\MV[8]~reg0_regout ),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add1|adder|result_node|cout [7]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add1|adder|result_node|cs_buffer [8]),
+	.regout(),
+	.cout(\Add1|adder|result_node|cout [8]),
+	.cascout());
+// synopsys translate_off
+defparam \Add1|adder|result_node|cs_buffer[8] .cin_used = "true";
+defparam \Add1|adder|result_node|cs_buffer[8] .clock_enable_mode = "false";
+defparam \Add1|adder|result_node|cs_buffer[8] .lut_mask = "96e8";
+defparam \Add1|adder|result_node|cs_buffer[8] .operation_mode = "arithmetic";
+defparam \Add1|adder|result_node|cs_buffer[8] .output_mode = "comb_only";
+defparam \Add1|adder|result_node|cs_buffer[8] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_E9
+flex10ke_lcell \Add3|adder|unreg_res_node[9] (
+// Equation(s):
+// \Add3|adder|unreg_res_node [9] = \Add3|adder|result_node|cout [8] $ \MV[9]~reg0_regout 
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(vcc),
+	.datad(\MV[9]~reg0_regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add3|adder|result_node|cout [8]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add3|adder|unreg_res_node [9]),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Add3|adder|unreg_res_node[9] .cin_used = "true";
+defparam \Add3|adder|unreg_res_node[9] .clock_enable_mode = "false";
+defparam \Add3|adder|unreg_res_node[9] .lut_mask = "0ff0";
+defparam \Add3|adder|unreg_res_node[9] .operation_mode = "normal";
+defparam \Add3|adder|unreg_res_node[9] .output_mode = "comb_only";
+defparam \Add3|adder|unreg_res_node[9] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_E9
+flex10ke_lcell \MV[9]~reg0 (
+// Equation(s):
+// \MV[9]~reg0_regout  = DFFEA(!\purchase~39_combout  & \Add3|adder|unreg_res_node [9] & (!\Equal2~72_combout  # !\Equal2~73_combout ), GLOBAL(\Clock~dataout ), !GLOBAL(\Reset~dataout ), , , , )
+
+	.dataa(\purchase~39_combout ),
+	.datab(\Equal2~73_combout ),
+	.datac(\Equal2~72_combout ),
+	.datad(\Add3|adder|unreg_res_node [9]),
+	.aclr(\Reset~dataout ),
+	.aload(gnd),
+	.clk(\Clock~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\MV[9]~reg0_regout ),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \MV[9]~reg0 .clock_enable_mode = "false";
+defparam \MV[9]~reg0 .lut_mask = "1500";
+defparam \MV[9]~reg0 .operation_mode = "normal";
+defparam \MV[9]~reg0 .output_mode = "reg_only";
+defparam \MV[9]~reg0 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_E3
+flex10ke_lcell \Add1|adder|unreg_res_node[9] (
+// Equation(s):
+// \Add1|adder|unreg_res_node [9] = \Add1|adder|result_node|cout [8] $ \MV[9]~reg0_regout 
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(vcc),
+	.datad(\MV[9]~reg0_regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add1|adder|result_node|cout [8]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add1|adder|unreg_res_node [9]),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Add1|adder|unreg_res_node[9] .cin_used = "true";
+defparam \Add1|adder|unreg_res_node[9] .clock_enable_mode = "false";
+defparam \Add1|adder|unreg_res_node[9] .lut_mask = "0ff0";
+defparam \Add1|adder|unreg_res_node[9] .operation_mode = "normal";
+defparam \Add1|adder|unreg_res_node[9] .output_mode = "comb_only";
+defparam \Add1|adder|unreg_res_node[9] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at PIN_138
+flex10ke_io \PV[5]~I (
+	.datain(gnd),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(\PV~dataout [5]),
+	.padio(PV[5]));
+// synopsys translate_off
+defparam \PV[5]~I .feedback_mode = "from_pin";
+defparam \PV[5]~I .operation_mode = "input";
+defparam \PV[5]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_125
+flex10ke_io \PV[6]~I (
+	.datain(gnd),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(\PV~dataout [6]),
+	.padio(PV[6]));
+// synopsys translate_off
+defparam \PV[6]~I .feedback_mode = "from_pin";
+defparam \PV[6]~I .operation_mode = "input";
+defparam \PV[6]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at LC1_E5
+flex10ke_lcell \LessThan2~910 (
+// Equation(s):
+// \LessThan2~910_combout  = \PV~dataout [7] & \Add1|adder|result_node|cs_buffer [7] & (\PV~dataout [6] $ !\Add1|adder|result_node|cs_buffer [6]) # !\PV~dataout [7] & !\Add1|adder|result_node|cs_buffer [7] & (\PV~dataout [6] $ 
+// !\Add1|adder|result_node|cs_buffer [6])
+
+	.dataa(\PV~dataout [7]),
+	.datab(\PV~dataout [6]),
+	.datac(\Add1|adder|result_node|cs_buffer [6]),
+	.datad(\Add1|adder|result_node|cs_buffer [7]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan2~910_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \LessThan2~910 .clock_enable_mode = "false";
+defparam \LessThan2~910 .lut_mask = "8241";
+defparam \LessThan2~910 .operation_mode = "normal";
+defparam \LessThan2~910 .output_mode = "comb_only";
+defparam \LessThan2~910 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_E5
+flex10ke_lcell \LessThan2~911 (
+// Equation(s):
+// \LessThan2~911_combout  = \LessThan2~910_combout  & (\PV~dataout [5] $ !\Add1|adder|result_node|cs_buffer [5])
+
+	.dataa(vcc),
+	.datab(\PV~dataout [5]),
+	.datac(\Add1|adder|result_node|cs_buffer [5]),
+	.datad(\LessThan2~910_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan2~911_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \LessThan2~911 .clock_enable_mode = "false";
+defparam \LessThan2~911 .lut_mask = "c300";
+defparam \LessThan2~911 .operation_mode = "normal";
+defparam \LessThan2~911 .output_mode = "comb_only";
+defparam \LessThan2~911 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at PIN_113
+flex10ke_io \PV[0]~I (
+	.datain(gnd),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(\PV~dataout [0]),
+	.padio(PV[0]));
+// synopsys translate_off
+defparam \PV[0]~I .feedback_mode = "from_pin";
+defparam \PV[0]~I .operation_mode = "input";
+defparam \PV[0]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_86
+flex10ke_io \PV[1]~I (
+	.datain(gnd),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(\PV~dataout [1]),
+	.padio(PV[1]));
+// synopsys translate_off
+defparam \PV[1]~I .feedback_mode = "from_pin";
+defparam \PV[1]~I .operation_mode = "input";
+defparam \PV[1]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_119
+flex10ke_io \PV[3]~I (
+	.datain(gnd),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(\PV~dataout [3]),
+	.padio(PV[3]));
+// synopsys translate_off
+defparam \PV[3]~I .feedback_mode = "from_pin";
+defparam \PV[3]~I .operation_mode = "input";
+defparam \PV[3]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at LC1_E1
+flex10ke_lcell \LessThan2~924 (
+// Equation(s):
+// \LessThan2~945  = \PV~dataout [2] & \Add1|adder|result_node|cs_buffer [2] & (\PV~dataout [3] $ !\Add1|adder|result_node|cs_buffer [3]) # !\PV~dataout [2] & !\Add1|adder|result_node|cs_buffer [2] & (\PV~dataout [3] $ !\Add1|adder|result_node|cs_buffer [3])
+
+	.dataa(\PV~dataout [2]),
+	.datab(\PV~dataout [3]),
+	.datac(\Add1|adder|result_node|cs_buffer [3]),
+	.datad(\Add1|adder|result_node|cs_buffer [2]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan2~924_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\LessThan2~945 ));
+// synopsys translate_off
+defparam \LessThan2~924 .clock_enable_mode = "false";
+defparam \LessThan2~924 .lut_mask = "8241";
+defparam \LessThan2~924 .operation_mode = "normal";
+defparam \LessThan2~924 .output_mode = "none";
+defparam \LessThan2~924 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_E1
+flex10ke_lcell \LessThan2~928 (
+// Equation(s):
+// \LessThan2~928_combout  = (\Add1|adder|result_node|cs_buffer [1] & !\Add1|adder|result_node|cs_buffer [0] & \PV~dataout [0] & \PV~dataout [1] # !\Add1|adder|result_node|cs_buffer [1] & (\PV~dataout [1] # !\Add1|adder|result_node|cs_buffer [0] & 
+// \PV~dataout [0])) & CASCADE(\LessThan2~945 )
+
+	.dataa(\Add1|adder|result_node|cs_buffer [1]),
+	.datab(\Add1|adder|result_node|cs_buffer [0]),
+	.datac(\PV~dataout [0]),
+	.datad(\PV~dataout [1]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\LessThan2~945 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan2~928_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \LessThan2~928 .clock_enable_mode = "false";
+defparam \LessThan2~928 .lut_mask = "7510";
+defparam \LessThan2~928 .operation_mode = "normal";
+defparam \LessThan2~928 .output_mode = "comb_only";
+defparam \LessThan2~928 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at PIN_114
+flex10ke_io \PV[4]~I (
+	.datain(gnd),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(\PV~dataout [4]),
+	.padio(PV[4]));
+// synopsys translate_off
+defparam \PV[4]~I .feedback_mode = "from_pin";
+defparam \PV[4]~I .operation_mode = "input";
+defparam \PV[4]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at LC8_E6
+flex10ke_lcell \LessThan2~909 (
+// Equation(s):
+// \LessThan2~909_combout  = \LessThan2~908_combout  & (\PV~dataout [4] $ !\Add1|adder|result_node|cs_buffer [4]) # !\LessThan2~908_combout  & \LessThan2~928_combout  & (\PV~dataout [4] $ !\Add1|adder|result_node|cs_buffer [4])
+
+	.dataa(\LessThan2~908_combout ),
+	.datab(\LessThan2~928_combout ),
+	.datac(\PV~dataout [4]),
+	.datad(\Add1|adder|result_node|cs_buffer [4]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan2~909_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \LessThan2~909 .clock_enable_mode = "false";
+defparam \LessThan2~909 .lut_mask = "e00e";
+defparam \LessThan2~909 .operation_mode = "normal";
+defparam \LessThan2~909 .output_mode = "comb_only";
+defparam \LessThan2~909 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_E5
+flex10ke_lcell \LessThan2~921 (
+// Equation(s):
+// \LessThan2~921_combout  = !\Add1|adder|result_node|cs_buffer [4] & \PV~dataout [4]
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\Add1|adder|result_node|cs_buffer [4]),
+	.datad(\PV~dataout [4]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan2~921_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \LessThan2~921 .clock_enable_mode = "false";
+defparam \LessThan2~921 .lut_mask = "0f00";
+defparam \LessThan2~921 .operation_mode = "normal";
+defparam \LessThan2~921 .output_mode = "comb_only";
+defparam \LessThan2~921 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_E5
+flex10ke_lcell \LessThan2~922 (
+// Equation(s):
+// \LessThan2~942  = \PV~dataout [5] & !\LessThan2~921_combout  & \Add1|adder|result_node|cs_buffer [5] # !\PV~dataout [5] & (\Add1|adder|result_node|cs_buffer [5] # !\LessThan2~921_combout ) # !\LessThan2~910_combout 
+
+	.dataa(\LessThan2~910_combout ),
+	.datab(\PV~dataout [5]),
+	.datac(\LessThan2~921_combout ),
+	.datad(\Add1|adder|result_node|cs_buffer [5]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan2~922_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\LessThan2~942 ));
+// synopsys translate_off
+defparam \LessThan2~922 .clock_enable_mode = "false";
+defparam \LessThan2~922 .lut_mask = "7f57";
+defparam \LessThan2~922 .operation_mode = "normal";
+defparam \LessThan2~922 .output_mode = "none";
+defparam \LessThan2~922 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_E5
+flex10ke_lcell \LessThan2~927 (
+// Equation(s):
+// \LessThan2~927_combout  = (\PV~dataout [7] & \Add1|adder|result_node|cs_buffer [7] & (\Add1|adder|result_node|cs_buffer [6] # !\PV~dataout [6]) # !\PV~dataout [7] & (\Add1|adder|result_node|cs_buffer [6] # \Add1|adder|result_node|cs_buffer [7] # 
+// !\PV~dataout [6])) & CASCADE(\LessThan2~942 )
+
+	.dataa(\PV~dataout [7]),
+	.datab(\PV~dataout [6]),
+	.datac(\Add1|adder|result_node|cs_buffer [6]),
+	.datad(\Add1|adder|result_node|cs_buffer [7]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\LessThan2~942 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan2~927_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \LessThan2~927 .clock_enable_mode = "false";
+defparam \LessThan2~927 .lut_mask = "f751";
+defparam \LessThan2~927 .operation_mode = "normal";
+defparam \LessThan2~927 .output_mode = "comb_only";
+defparam \LessThan2~927 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_E5
+flex10ke_lcell \LessThan2~913 (
+// Equation(s):
+// \LessThan2~938  = \LessThan2~927_combout  & (!\LessThan2~909_combout  # !\LessThan2~911_combout ) # !\LessThan2~912_combout 
+
+	.dataa(\LessThan2~912_combout ),
+	.datab(\LessThan2~911_combout ),
+	.datac(\LessThan2~909_combout ),
+	.datad(\LessThan2~927_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan2~913_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\LessThan2~938 ));
+// synopsys translate_off
+defparam \LessThan2~913 .clock_enable_mode = "false";
+defparam \LessThan2~913 .lut_mask = "7f55";
+defparam \LessThan2~913 .operation_mode = "normal";
+defparam \LessThan2~913 .output_mode = "none";
+defparam \LessThan2~913 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_E5
+flex10ke_lcell \LessThan2~926 (
+// Equation(s):
+// \LessThan2~926_combout  = (\PV~dataout [9] & \Add1|adder|unreg_res_node [9] & (\Add1|adder|result_node|cs_buffer [8] # !\PV~dataout [8]) # !\PV~dataout [9] & (\Add1|adder|result_node|cs_buffer [8] # \Add1|adder|unreg_res_node [9] # !\PV~dataout [8])) & 
+// CASCADE(\LessThan2~938 )
+
+	.dataa(\PV~dataout [9]),
+	.datab(\PV~dataout [8]),
+	.datac(\Add1|adder|result_node|cs_buffer [8]),
+	.datad(\Add1|adder|unreg_res_node [9]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\LessThan2~938 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan2~926_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \LessThan2~926 .clock_enable_mode = "false";
+defparam \LessThan2~926 .lut_mask = "f751";
+defparam \LessThan2~926 .operation_mode = "normal";
+defparam \LessThan2~926 .output_mode = "comb_only";
+defparam \LessThan2~926 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_E12
+flex10ke_lcell \Mux14~18 (
+// Equation(s):
+// \Mux14~18_combout  = \cash_in~dataout [2] # \cash_in~dataout [0] & \cash_in~dataout [1]
+
+	.dataa(vcc),
+	.datab(\cash_in~dataout [0]),
+	.datac(\cash_in~dataout [1]),
+	.datad(\cash_in~dataout [2]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux14~18_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Mux14~18 .clock_enable_mode = "false";
+defparam \Mux14~18 .lut_mask = "ffc0";
+defparam \Mux14~18 .operation_mode = "normal";
+defparam \Mux14~18 .output_mode = "comb_only";
+defparam \Mux14~18 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_E12
+flex10ke_lcell \Tk_Cl[5]$latch (
+// Equation(s):
+// \Tk_Cl[5]$latch~combout  = \Mux18~12_combout  & \Tk_Cl[5]$latch~combout  # !\Mux18~12_combout  & (\Mux14~18_combout )
+
+	.dataa(vcc),
+	.datab(\Mux18~12_combout ),
+	.datac(\Tk_Cl[5]$latch~combout ),
+	.datad(\Mux14~18_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Tk_Cl[5]$latch~combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Tk_Cl[5]$latch .clock_enable_mode = "false";
+defparam \Tk_Cl[5]$latch .lut_mask = "f3c0";
+defparam \Tk_Cl[5]$latch .operation_mode = "normal";
+defparam \Tk_Cl[5]$latch .output_mode = "comb_only";
+defparam \Tk_Cl[5]$latch .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_E12
+flex10ke_lcell \Mux3~91 (
+// Equation(s):
+// \Mux3~91_combout  = \cash_in~dataout [1] & (\cash_in~dataout [2] & (\Tk_Cl[5]$latch~combout ) # !\cash_in~dataout [2] & \cash_in~dataout [0]) # !\cash_in~dataout [1] & \cash_in~dataout [2]
+
+	.dataa(\cash_in~dataout [1]),
+	.datab(\cash_in~dataout [2]),
+	.datac(\cash_in~dataout [0]),
+	.datad(\Tk_Cl[5]$latch~combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux3~91_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Mux3~91 .clock_enable_mode = "false";
+defparam \Mux3~91 .lut_mask = "ec64";
+defparam \Mux3~91 .operation_mode = "normal";
+defparam \Mux3~91 .output_mode = "comb_only";
+defparam \Mux3~91 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_E36
+flex10ke_lcell \Mux5~62 (
+// Equation(s):
+// \Mux5~62_combout  = \cash_in~dataout [1] & (\cash_in~dataout [2] & (\Tk_Cl[3]$latch~combout ) # !\cash_in~dataout [2] & !\cash_in~dataout [0])
+
+	.dataa(\cash_in~dataout [0]),
+	.datab(\cash_in~dataout [2]),
+	.datac(\Tk_Cl[3]$latch~combout ),
+	.datad(\cash_in~dataout [1]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux5~62_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Mux5~62 .clock_enable_mode = "false";
+defparam \Mux5~62 .lut_mask = "d100";
+defparam \Mux5~62 .operation_mode = "normal";
+defparam \Mux5~62 .output_mode = "comb_only";
+defparam \Mux5~62 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_E12
+flex10ke_lcell \Mux13~20 (
+// Equation(s):
+// \Mux13~20_combout  = \cash_in~dataout [0] & (\cash_in~dataout [1] $ \cash_in~dataout [2])
+
+	.dataa(vcc),
+	.datab(\cash_in~dataout [1]),
+	.datac(\cash_in~dataout [2]),
+	.datad(\cash_in~dataout [0]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux13~20_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Mux13~20 .clock_enable_mode = "false";
+defparam \Mux13~20 .lut_mask = "3c00";
+defparam \Mux13~20 .operation_mode = "normal";
+defparam \Mux13~20 .output_mode = "comb_only";
+defparam \Mux13~20 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_E7
+flex10ke_lcell \Tk_Cl[4]$latch (
+// Equation(s):
+// \Tk_Cl[4]$latch~combout  = \Mux18~12_combout  & \Tk_Cl[4]$latch~combout  # !\Mux18~12_combout  & (\Mux13~20_combout )
+
+	.dataa(vcc),
+	.datab(\Mux18~12_combout ),
+	.datac(\Tk_Cl[4]$latch~combout ),
+	.datad(\Mux13~20_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Tk_Cl[4]$latch~combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Tk_Cl[4]$latch .clock_enable_mode = "false";
+defparam \Tk_Cl[4]$latch .lut_mask = "f3c0";
+defparam \Tk_Cl[4]$latch .operation_mode = "normal";
+defparam \Tk_Cl[4]$latch .output_mode = "comb_only";
+defparam \Tk_Cl[4]$latch .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_E12
+flex10ke_lcell \Mux4~100 (
+// Equation(s):
+// \Mux4~100_combout  = \cash_in~dataout [1] & (\cash_in~dataout [2] & (\Tk_Cl[4]$latch~combout ) # !\cash_in~dataout [2] & \cash_in~dataout [0]) # !\cash_in~dataout [1] & \cash_in~dataout [2] & \cash_in~dataout [0]
+
+	.dataa(\cash_in~dataout [1]),
+	.datab(\cash_in~dataout [2]),
+	.datac(\cash_in~dataout [0]),
+	.datad(\Tk_Cl[4]$latch~combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux4~100_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Mux4~100 .clock_enable_mode = "false";
+defparam \Mux4~100 .lut_mask = "e860";
+defparam \Mux4~100 .operation_mode = "normal";
+defparam \Mux4~100 .output_mode = "comb_only";
+defparam \Mux4~100 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_E17
+flex10ke_lcell \LessThan0~1350 (
+// Equation(s):
+// \LessThan0~1350_combout  = \Mux4~100_combout  $ \PV~dataout [4]
+
+	.dataa(vcc),
+	.datab(vcc),
+	.datac(\Mux4~100_combout ),
+	.datad(\PV~dataout [4]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan0~1350_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \LessThan0~1350 .clock_enable_mode = "false";
+defparam \LessThan0~1350 .lut_mask = "0ff0";
+defparam \LessThan0~1350 .operation_mode = "normal";
+defparam \LessThan0~1350 .output_mode = "comb_only";
+defparam \LessThan0~1350 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_E17
+flex10ke_lcell \LessThan0~1349 (
+// Equation(s):
+// \LessThan0~1368  = \PV~dataout [4] & \Mux4~100_combout  & (\Mux5~62_combout  # !\PV~dataout [3]) # !\PV~dataout [4] & (\Mux5~62_combout  # \Mux4~100_combout  # !\PV~dataout [3])
+
+	.dataa(\PV~dataout [4]),
+	.datab(\PV~dataout [3]),
+	.datac(\Mux5~62_combout ),
+	.datad(\Mux4~100_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan0~1349_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\LessThan0~1368 ));
+// synopsys translate_off
+defparam \LessThan0~1349 .clock_enable_mode = "false";
+defparam \LessThan0~1349 .lut_mask = "f751";
+defparam \LessThan0~1349 .operation_mode = "normal";
+defparam \LessThan0~1349 .output_mode = "none";
+defparam \LessThan0~1349 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_E17
+flex10ke_lcell \LessThan0~1356 (
+// Equation(s):
+// \LessThan0~1356_combout  = (\LessThan0~1350_combout  # \Mux5~62_combout  $ \PV~dataout [3] # !\LessThan0~1353_combout ) & CASCADE(\LessThan0~1368 )
+
+	.dataa(\LessThan0~1353_combout ),
+	.datab(\Mux5~62_combout ),
+	.datac(\PV~dataout [3]),
+	.datad(\LessThan0~1350_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\LessThan0~1368 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan0~1356_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \LessThan0~1356 .clock_enable_mode = "false";
+defparam \LessThan0~1356 .lut_mask = "ff7d";
+defparam \LessThan0~1356 .operation_mode = "normal";
+defparam \LessThan0~1356 .output_mode = "comb_only";
+defparam \LessThan0~1356 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_E10
+flex10ke_lcell \Mux2~35 (
+// Equation(s):
+// \Mux2~35_combout  = \cash_in~dataout [2] & (\Tk_Cl[6]$latch~combout  # !\cash_in~dataout [1])
+
+	.dataa(vcc),
+	.datab(\cash_in~dataout [1]),
+	.datac(\Tk_Cl[6]$latch~combout ),
+	.datad(\cash_in~dataout [2]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux2~35_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Mux2~35 .clock_enable_mode = "false";
+defparam \Mux2~35 .lut_mask = "f300";
+defparam \Mux2~35 .operation_mode = "normal";
+defparam \Mux2~35 .output_mode = "comb_only";
+defparam \Mux2~35 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at PIN_112
+flex10ke_io \PV[7]~I (
+	.datain(gnd),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(\PV~dataout [7]),
+	.padio(PV[7]));
+// synopsys translate_off
+defparam \PV[7]~I .feedback_mode = "from_pin";
+defparam \PV[7]~I .operation_mode = "input";
+defparam \PV[7]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at LC4_E12
+flex10ke_lcell \Mux0~63 (
+// Equation(s):
+// \Mux0~63_combout  = \cash_in~dataout [2] & (\cash_in~dataout [1] & (\Tk_Cl[8]$latch~combout ) # !\cash_in~dataout [1] & \cash_in~dataout [0])
+
+	.dataa(\cash_in~dataout [1]),
+	.datab(\cash_in~dataout [0]),
+	.datac(\Tk_Cl[8]$latch~combout ),
+	.datad(\cash_in~dataout [2]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux0~63_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Mux0~63 .clock_enable_mode = "false";
+defparam \Mux0~63 .lut_mask = "e400";
+defparam \Mux0~63 .operation_mode = "normal";
+defparam \Mux0~63 .output_mode = "comb_only";
+defparam \Mux0~63 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_E3
+flex10ke_lcell \LessThan0~1338 (
+// Equation(s):
+// \LessThan0~1338_combout  = \PV~dataout [7] & \Mux0~63_combout  & \PV~dataout [8] # !\PV~dataout [7] & !\Mux0~63_combout  & !\PV~dataout [8]
+
+	.dataa(vcc),
+	.datab(\PV~dataout [7]),
+	.datac(\Mux0~63_combout ),
+	.datad(\PV~dataout [8]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan0~1338_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \LessThan0~1338 .clock_enable_mode = "false";
+defparam \LessThan0~1338 .lut_mask = "c003";
+defparam \LessThan0~1338 .operation_mode = "normal";
+defparam \LessThan0~1338 .output_mode = "comb_only";
+defparam \LessThan0~1338 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_E17
+flex10ke_lcell \LessThan0~1339 (
+// Equation(s):
+// \LessThan0~1339_combout  = \LessThan0~1338_combout  & (\Mux2~35_combout  $ !\PV~dataout [6])
+
+	.dataa(vcc),
+	.datab(\Mux2~35_combout ),
+	.datac(\PV~dataout [6]),
+	.datad(\LessThan0~1338_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan0~1339_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \LessThan0~1339 .clock_enable_mode = "false";
+defparam \LessThan0~1339 .lut_mask = "c300";
+defparam \LessThan0~1339 .operation_mode = "normal";
+defparam \LessThan0~1339 .output_mode = "comb_only";
+defparam \LessThan0~1339 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_E17
+flex10ke_lcell \LessThan0~1343 (
+// Equation(s):
+// \LessThan0~1365  = !\LessThan0~1342_combout  & (\Mux3~91_combout  # !\LessThan0~1339_combout  # !\PV~dataout [5])
+
+	.dataa(\LessThan0~1342_combout ),
+	.datab(\PV~dataout [5]),
+	.datac(\LessThan0~1339_combout ),
+	.datad(\Mux3~91_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan0~1343_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\LessThan0~1365 ));
+// synopsys translate_off
+defparam \LessThan0~1343 .clock_enable_mode = "false";
+defparam \LessThan0~1343 .lut_mask = "5515";
+defparam \LessThan0~1343 .operation_mode = "normal";
+defparam \LessThan0~1343 .output_mode = "none";
+defparam \LessThan0~1343 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_E17
+flex10ke_lcell \LessThan0~1355 (
+// Equation(s):
+// \LessThan0~1355_combout  = (\LessThan0~1356_combout  # \Mux3~91_combout  $ \PV~dataout [5] # !\LessThan0~1339_combout ) & CASCADE(\LessThan0~1365 )
+
+	.dataa(\LessThan0~1339_combout ),
+	.datab(\Mux3~91_combout ),
+	.datac(\PV~dataout [5]),
+	.datad(\LessThan0~1356_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\LessThan0~1365 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\LessThan0~1355_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \LessThan0~1355 .clock_enable_mode = "false";
+defparam \LessThan0~1355 .lut_mask = "ff7d";
+defparam \LessThan0~1355 .operation_mode = "normal";
+defparam \LessThan0~1355 .output_mode = "comb_only";
+defparam \LessThan0~1355 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_E8
+flex10ke_lcell \y~reg0 (
+// Equation(s):
+// \y~reg0_regout  = DFFEA(!\Equal1~207_combout  & (\y~reg0_regout  & !\LessThan2~926_combout  # !\y~reg0_regout  & (!\LessThan0~1355_combout )), GLOBAL(\Clock~dataout ), !GLOBAL(\Reset~dataout ), , , , )
+
+	.dataa(\Equal1~207_combout ),
+	.datab(\LessThan2~926_combout ),
+	.datac(\LessThan0~1355_combout ),
+	.datad(\y~reg0_regout ),
+	.aclr(\Reset~dataout ),
+	.aload(gnd),
+	.clk(\Clock~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\y~reg0_regout ),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \y~reg0 .clock_enable_mode = "false";
+defparam \y~reg0 .lut_mask = "1105";
+defparam \y~reg0 .operation_mode = "normal";
+defparam \y~reg0 .output_mode = "reg_only";
+defparam \y~reg0 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at PIN_69
+flex10ke_io \PV[9]~I (
+	.datain(gnd),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(\PV~dataout [9]),
+	.padio(PV[9]));
+// synopsys translate_off
+defparam \PV[9]~I .feedback_mode = "from_pin";
+defparam \PV[9]~I .operation_mode = "input";
+defparam \PV[9]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at LC7_E6
+flex10ke_lcell \Equal0~164 (
+// Equation(s):
+// \Equal0~164_combout  = \PV~dataout [5] # \PV~dataout [6] # \PV~dataout [7] # \PV~dataout [4]
+
+	.dataa(\PV~dataout [5]),
+	.datab(\PV~dataout [6]),
+	.datac(\PV~dataout [7]),
+	.datad(\PV~dataout [4]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Equal0~164_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Equal0~164 .clock_enable_mode = "false";
+defparam \Equal0~164 .lut_mask = "fffe";
+defparam \Equal0~164 .operation_mode = "normal";
+defparam \Equal0~164 .output_mode = "comb_only";
+defparam \Equal0~164 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at PIN_120
+flex10ke_io \PV[2]~I (
+	.datain(gnd),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(gnd),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(\PV~dataout [2]),
+	.padio(PV[2]));
+// synopsys translate_off
+defparam \PV[2]~I .feedback_mode = "from_pin";
+defparam \PV[2]~I .operation_mode = "input";
+defparam \PV[2]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at LC2_E4
+flex10ke_lcell \Equal0~163 (
+// Equation(s):
+// \Equal0~163_combout  = \PV~dataout [3] # \PV~dataout [2] # \PV~dataout [0] # \PV~dataout [1]
+
+	.dataa(\PV~dataout [3]),
+	.datab(\PV~dataout [2]),
+	.datac(\PV~dataout [0]),
+	.datad(\PV~dataout [1]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Equal0~163_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Equal0~163 .clock_enable_mode = "false";
+defparam \Equal0~163 .lut_mask = "fffe";
+defparam \Equal0~163 .operation_mode = "normal";
+defparam \Equal0~163 .output_mode = "comb_only";
+defparam \Equal0~163 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_E6
+flex10ke_lcell \Equal0~165 (
+// Equation(s):
+// \Equal0~165_combout  = \PV~dataout [8] # \PV~dataout [9] # \Equal0~164_combout  # \Equal0~163_combout 
+
+	.dataa(\PV~dataout [8]),
+	.datab(\PV~dataout [9]),
+	.datac(\Equal0~164_combout ),
+	.datad(\Equal0~163_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Equal0~165_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Equal0~165 .clock_enable_mode = "false";
+defparam \Equal0~165 .lut_mask = "fffe";
+defparam \Equal0~165 .operation_mode = "normal";
+defparam \Equal0~165 .output_mode = "comb_only";
+defparam \Equal0~165 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_E2
+flex10ke_lcell \purchase~39 (
+// Equation(s):
+// \purchase~39_combout  = \y~reg0_regout  & (\LessThan2~926_combout ) # !\y~reg0_regout  & \LessThan0~1355_combout  & \Equal0~165_combout 
+
+	.dataa(\y~reg0_regout ),
+	.datab(\LessThan0~1355_combout ),
+	.datac(\Equal0~165_combout ),
+	.datad(\LessThan2~926_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\purchase~39_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \purchase~39 .clock_enable_mode = "false";
+defparam \purchase~39 .lut_mask = "ea40";
+defparam \purchase~39 .operation_mode = "normal";
+defparam \purchase~39 .output_mode = "comb_only";
+defparam \purchase~39 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_E36
+flex10ke_lcell \Tk_Cl[8]$latch~4 (
+// Equation(s):
+// \Tk_Cl[8]$latch~4_combout  = \Mux18~12_combout  & \Tk_Cl[8]$latch~combout  # !\Mux18~12_combout  & (\Mux17~12_combout )
+
+	.dataa(vcc),
+	.datab(\Mux18~12_combout ),
+	.datac(\Tk_Cl[8]$latch~combout ),
+	.datad(\Mux17~12_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Tk_Cl[8]$latch~4_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Tk_Cl[8]$latch~4 .clock_enable_mode = "false";
+defparam \Tk_Cl[8]$latch~4 .lut_mask = "f3c0";
+defparam \Tk_Cl[8]$latch~4 .operation_mode = "normal";
+defparam \Tk_Cl[8]$latch~4 .output_mode = "comb_only";
+defparam \Tk_Cl[8]$latch~4 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_E12
+flex10ke_lcell \Mux6~94 (
+// Equation(s):
+// \Mux6~94_combout  = \cash_in~dataout [1] & (\Tk_Cl[2]$latch~combout  & \cash_in~dataout [2]) # !\cash_in~dataout [1] & (\cash_in~dataout [0] # \cash_in~dataout [2])
+
+	.dataa(\cash_in~dataout [1]),
+	.datab(\cash_in~dataout [0]),
+	.datac(\Tk_Cl[2]$latch~combout ),
+	.datad(\cash_in~dataout [2]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux6~94_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Mux6~94 .clock_enable_mode = "false";
+defparam \Mux6~94 .lut_mask = "f544";
+defparam \Mux6~94 .operation_mode = "normal";
+defparam \Mux6~94 .output_mode = "comb_only";
+defparam \Mux6~94 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_E10
+flex10ke_lcell \Mux7~35 (
+// Equation(s):
+// \Mux7~35_combout  = \cash_in~dataout [1] & (\Tk_Cl[1]$latch~combout  # !\cash_in~dataout [2])
+
+	.dataa(vcc),
+	.datab(\cash_in~dataout [2]),
+	.datac(\Tk_Cl[1]$latch~combout ),
+	.datad(\cash_in~dataout [1]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Mux7~35_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Mux7~35 .clock_enable_mode = "false";
+defparam \Mux7~35 .lut_mask = "f300";
+defparam \Mux7~35 .operation_mode = "normal";
+defparam \Mux7~35 .output_mode = "comb_only";
+defparam \Mux7~35 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_E15
+flex10ke_lcell \Equal1~205 (
+// Equation(s):
+// \Equal1~210  = !\Mux2~35_combout  & !\Mux7~35_combout  & !\Mux3~91_combout  & !\Mux0~63_combout 
+
+	.dataa(\Mux2~35_combout ),
+	.datab(\Mux7~35_combout ),
+	.datac(\Mux3~91_combout ),
+	.datad(\Mux0~63_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Equal1~205_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\Equal1~210 ));
+// synopsys translate_off
+defparam \Equal1~205 .clock_enable_mode = "false";
+defparam \Equal1~205 .lut_mask = "0001";
+defparam \Equal1~205 .operation_mode = "normal";
+defparam \Equal1~205 .output_mode = "none";
+defparam \Equal1~205 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_E15
+flex10ke_lcell \Equal1~207 (
+// Equation(s):
+// \Equal1~207_combout  = (!\Mux5~62_combout  & !\Mux4~100_combout  & !\Mux6~94_combout  & !\Mux8~18_combout ) & CASCADE(\Equal1~210 )
+
+	.dataa(\Mux5~62_combout ),
+	.datab(\Mux4~100_combout ),
+	.datac(\Mux6~94_combout ),
+	.datad(\Mux8~18_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\Equal1~210 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Equal1~207_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Equal1~207 .clock_enable_mode = "false";
+defparam \Equal1~207 .lut_mask = "0001";
+defparam \Equal1~207 .operation_mode = "normal";
+defparam \Equal1~207 .output_mode = "comb_only";
+defparam \Equal1~207 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_E2
+flex10ke_lcell \MV[0]~reg0 (
+// Equation(s):
+// \MV[0]~reg0_regout  = DFFEA(!\purchase~39_combout  & \Add3|adder|result_node|cs_buffer [0] & (!\Equal2~72_combout  # !\Equal2~73_combout ), GLOBAL(\Clock~dataout ), !GLOBAL(\Reset~dataout ), , , , )
+
+	.dataa(\purchase~39_combout ),
+	.datab(\Equal2~73_combout ),
+	.datac(\Equal2~72_combout ),
+	.datad(\Add3|adder|result_node|cs_buffer [0]),
+	.aclr(\Reset~dataout ),
+	.aload(gnd),
+	.clk(\Clock~dataout ),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(),
+	.regout(\MV[0]~reg0_regout ),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \MV[0]~reg0 .clock_enable_mode = "false";
+defparam \MV[0]~reg0 .lut_mask = "1500";
+defparam \MV[0]~reg0 .operation_mode = "normal";
+defparam \MV[0]~reg0 .output_mode = "reg_only";
+defparam \MV[0]~reg0 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_E4
+flex10ke_lcell \Add2|adder|result_node|cs_buffer[1] (
+// Equation(s):
+// \Add2|adder|result_node|cs_buffer [1] = \PV~dataout [0] $ \Add1|adder|result_node|cs_buffer [0]
+// \Add2|adder|result_node|cout [1] = CARRY(\Add1|adder|result_node|cs_buffer [0] # !\PV~dataout [0])
+
+	.dataa(\PV~dataout [0]),
+	.datab(\Add1|adder|result_node|cs_buffer [0]),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add2|adder|result_node|cs_buffer [1]),
+	.regout(),
+	.cout(\Add2|adder|result_node|cout [1]),
+	.cascout());
+// synopsys translate_off
+defparam \Add2|adder|result_node|cs_buffer[1] .clock_enable_mode = "false";
+defparam \Add2|adder|result_node|cs_buffer[1] .lut_mask = "66dd";
+defparam \Add2|adder|result_node|cs_buffer[1] .operation_mode = "arithmetic";
+defparam \Add2|adder|result_node|cs_buffer[1] .output_mode = "comb_only";
+defparam \Add2|adder|result_node|cs_buffer[1] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_E11
+flex10ke_lcell \cash_return[0]~2063 (
+// Equation(s):
+// \cash_return[0]~2109  = !\cash_return[0]~2062_combout  & (!\y~reg0_regout  # !\LessThan2~926_combout  # !\Add2|adder|result_node|cs_buffer [1])
+
+	.dataa(\cash_return[0]~2062_combout ),
+	.datab(\Add2|adder|result_node|cs_buffer [1]),
+	.datac(\LessThan2~926_combout ),
+	.datad(\y~reg0_regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[0]~2063_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\cash_return[0]~2109 ));
+// synopsys translate_off
+defparam \cash_return[0]~2063 .clock_enable_mode = "false";
+defparam \cash_return[0]~2063 .lut_mask = "1555";
+defparam \cash_return[0]~2063 .operation_mode = "normal";
+defparam \cash_return[0]~2063 .output_mode = "none";
+defparam \cash_return[0]~2063 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_E11
+flex10ke_lcell \cash_return[0]~2089 (
+// Equation(s):
+// \cash_return[0]~2089_combout  = (\LessThan2~926_combout  # !\MV[0]~reg0_regout  # !\Equal1~207_combout  # !\y~reg0_regout ) & CASCADE(\cash_return[0]~2109 )
+
+	.dataa(\y~reg0_regout ),
+	.datab(\Equal1~207_combout ),
+	.datac(\MV[0]~reg0_regout ),
+	.datad(\LessThan2~926_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\cash_return[0]~2109 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[0]~2089_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \cash_return[0]~2089 .clock_enable_mode = "false";
+defparam \cash_return[0]~2089 .lut_mask = "ff7f";
+defparam \cash_return[0]~2089 .operation_mode = "normal";
+defparam \cash_return[0]~2089 .output_mode = "comb_only";
+defparam \cash_return[0]~2089 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_E4
+flex10ke_lcell \Add2|adder|result_node|cs_buffer[2] (
+// Equation(s):
+// \Add2|adder|result_node|cs_buffer [2] = \Add1|adder|result_node|cs_buffer [1] $ \PV~dataout [1] $ \Add2|adder|result_node|cout [1]
+// \Add2|adder|result_node|cout [2] = CARRY(\Add1|adder|result_node|cs_buffer [1] & (\Add2|adder|result_node|cout [1] # !\PV~dataout [1]) # !\Add1|adder|result_node|cs_buffer [1] & !\PV~dataout [1] & \Add2|adder|result_node|cout [1])
+
+	.dataa(\Add1|adder|result_node|cs_buffer [1]),
+	.datab(\PV~dataout [1]),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add2|adder|result_node|cout [1]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add2|adder|result_node|cs_buffer [2]),
+	.regout(),
+	.cout(\Add2|adder|result_node|cout [2]),
+	.cascout());
+// synopsys translate_off
+defparam \Add2|adder|result_node|cs_buffer[2] .cin_used = "true";
+defparam \Add2|adder|result_node|cs_buffer[2] .clock_enable_mode = "false";
+defparam \Add2|adder|result_node|cs_buffer[2] .lut_mask = "96b2";
+defparam \Add2|adder|result_node|cs_buffer[2] .operation_mode = "arithmetic";
+defparam \Add2|adder|result_node|cs_buffer[2] .output_mode = "comb_only";
+defparam \Add2|adder|result_node|cs_buffer[2] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_E8
+flex10ke_lcell \cash_return[1]~2066 (
+// Equation(s):
+// \cash_return[1]~2113  = !\cash_return[1]~2065_combout  & (\Add2|adder|result_node|cs_buffer [2] # !\y~reg0_regout  # !\LessThan2~926_combout )
+
+	.dataa(\cash_return[1]~2065_combout ),
+	.datab(\LessThan2~926_combout ),
+	.datac(\y~reg0_regout ),
+	.datad(\Add2|adder|result_node|cs_buffer [2]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[1]~2066_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\cash_return[1]~2113 ));
+// synopsys translate_off
+defparam \cash_return[1]~2066 .clock_enable_mode = "false";
+defparam \cash_return[1]~2066 .lut_mask = "5515";
+defparam \cash_return[1]~2066 .operation_mode = "normal";
+defparam \cash_return[1]~2066 .output_mode = "none";
+defparam \cash_return[1]~2066 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_E8
+flex10ke_lcell \cash_return[1]~2090 (
+// Equation(s):
+// \cash_return[1]~2090_combout  = (\LessThan2~926_combout  # !\Equal1~207_combout  # !\y~reg0_regout  # !\MV[1]~reg0_regout ) & CASCADE(\cash_return[1]~2113 )
+
+	.dataa(\MV[1]~reg0_regout ),
+	.datab(\y~reg0_regout ),
+	.datac(\Equal1~207_combout ),
+	.datad(\LessThan2~926_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\cash_return[1]~2113 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[1]~2090_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \cash_return[1]~2090 .clock_enable_mode = "false";
+defparam \cash_return[1]~2090 .lut_mask = "ff7f";
+defparam \cash_return[1]~2090 .operation_mode = "normal";
+defparam \cash_return[1]~2090 .output_mode = "comb_only";
+defparam \cash_return[1]~2090 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_E4
+flex10ke_lcell \Add2|adder|result_node|cs_buffer[3] (
+// Equation(s):
+// \Add2|adder|result_node|cs_buffer [3] = \Add1|adder|result_node|cs_buffer [2] $ \PV~dataout [2] $ \Add2|adder|result_node|cout [2]
+// \Add2|adder|result_node|cout [3] = CARRY(\Add1|adder|result_node|cs_buffer [2] & (\Add2|adder|result_node|cout [2] # !\PV~dataout [2]) # !\Add1|adder|result_node|cs_buffer [2] & !\PV~dataout [2] & \Add2|adder|result_node|cout [2])
+
+	.dataa(\Add1|adder|result_node|cs_buffer [2]),
+	.datab(\PV~dataout [2]),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add2|adder|result_node|cout [2]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add2|adder|result_node|cs_buffer [3]),
+	.regout(),
+	.cout(\Add2|adder|result_node|cout [3]),
+	.cascout());
+// synopsys translate_off
+defparam \Add2|adder|result_node|cs_buffer[3] .cin_used = "true";
+defparam \Add2|adder|result_node|cs_buffer[3] .clock_enable_mode = "false";
+defparam \Add2|adder|result_node|cs_buffer[3] .lut_mask = "96b2";
+defparam \Add2|adder|result_node|cs_buffer[3] .operation_mode = "arithmetic";
+defparam \Add2|adder|result_node|cs_buffer[3] .output_mode = "comb_only";
+defparam \Add2|adder|result_node|cs_buffer[3] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_E11
+flex10ke_lcell \cash_return[2]~2069 (
+// Equation(s):
+// \cash_return[2]~2117  = !\cash_return[2]~2068_combout  & (\Add2|adder|result_node|cs_buffer [3] # !\y~reg0_regout  # !\LessThan2~926_combout )
+
+	.dataa(\cash_return[2]~2068_combout ),
+	.datab(\LessThan2~926_combout ),
+	.datac(\y~reg0_regout ),
+	.datad(\Add2|adder|result_node|cs_buffer [3]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[2]~2069_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\cash_return[2]~2117 ));
+// synopsys translate_off
+defparam \cash_return[2]~2069 .clock_enable_mode = "false";
+defparam \cash_return[2]~2069 .lut_mask = "5515";
+defparam \cash_return[2]~2069 .operation_mode = "normal";
+defparam \cash_return[2]~2069 .output_mode = "none";
+defparam \cash_return[2]~2069 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_E11
+flex10ke_lcell \cash_return[2]~2091 (
+// Equation(s):
+// \cash_return[2]~2091_combout  = (\LessThan2~926_combout  # !\Equal1~207_combout  # !\y~reg0_regout  # !\MV[2]~reg0_regout ) & CASCADE(\cash_return[2]~2117 )
+
+	.dataa(\MV[2]~reg0_regout ),
+	.datab(\y~reg0_regout ),
+	.datac(\Equal1~207_combout ),
+	.datad(\LessThan2~926_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\cash_return[2]~2117 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[2]~2091_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \cash_return[2]~2091 .clock_enable_mode = "false";
+defparam \cash_return[2]~2091 .lut_mask = "ff7f";
+defparam \cash_return[2]~2091 .operation_mode = "normal";
+defparam \cash_return[2]~2091 .output_mode = "comb_only";
+defparam \cash_return[2]~2091 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_E4
+flex10ke_lcell \Add2|adder|result_node|cs_buffer[4] (
+// Equation(s):
+// \Add2|adder|result_node|cs_buffer [4] = \Add1|adder|result_node|cs_buffer [3] $ \PV~dataout [3] $ \Add2|adder|result_node|cout [3]
+// \Add2|adder|result_node|cout [4] = CARRY(\Add1|adder|result_node|cs_buffer [3] & (\Add2|adder|result_node|cout [3] # !\PV~dataout [3]) # !\Add1|adder|result_node|cs_buffer [3] & !\PV~dataout [3] & \Add2|adder|result_node|cout [3])
+
+	.dataa(\Add1|adder|result_node|cs_buffer [3]),
+	.datab(\PV~dataout [3]),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add2|adder|result_node|cout [3]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add2|adder|result_node|cs_buffer [4]),
+	.regout(),
+	.cout(\Add2|adder|result_node|cout [4]),
+	.cascout());
+// synopsys translate_off
+defparam \Add2|adder|result_node|cs_buffer[4] .cin_used = "true";
+defparam \Add2|adder|result_node|cs_buffer[4] .clock_enable_mode = "false";
+defparam \Add2|adder|result_node|cs_buffer[4] .lut_mask = "96b2";
+defparam \Add2|adder|result_node|cs_buffer[4] .operation_mode = "arithmetic";
+defparam \Add2|adder|result_node|cs_buffer[4] .output_mode = "comb_only";
+defparam \Add2|adder|result_node|cs_buffer[4] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC7_E8
+flex10ke_lcell \cash_return[3]~2072 (
+// Equation(s):
+// \cash_return[3]~2121  = !\cash_return[3]~2071_combout  & (\Add2|adder|result_node|cs_buffer [4] # !\y~reg0_regout  # !\LessThan2~926_combout )
+
+	.dataa(\cash_return[3]~2071_combout ),
+	.datab(\LessThan2~926_combout ),
+	.datac(\y~reg0_regout ),
+	.datad(\Add2|adder|result_node|cs_buffer [4]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[3]~2072_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\cash_return[3]~2121 ));
+// synopsys translate_off
+defparam \cash_return[3]~2072 .clock_enable_mode = "false";
+defparam \cash_return[3]~2072 .lut_mask = "5515";
+defparam \cash_return[3]~2072 .operation_mode = "normal";
+defparam \cash_return[3]~2072 .output_mode = "none";
+defparam \cash_return[3]~2072 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC8_E8
+flex10ke_lcell \cash_return[3]~2092 (
+// Equation(s):
+// \cash_return[3]~2092_combout  = (\LessThan2~926_combout  # !\Equal1~207_combout  # !\y~reg0_regout  # !\MV[3]~reg0_regout ) & CASCADE(\cash_return[3]~2121 )
+
+	.dataa(\MV[3]~reg0_regout ),
+	.datab(\y~reg0_regout ),
+	.datac(\Equal1~207_combout ),
+	.datad(\LessThan2~926_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\cash_return[3]~2121 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[3]~2092_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \cash_return[3]~2092 .clock_enable_mode = "false";
+defparam \cash_return[3]~2092 .lut_mask = "ff7f";
+defparam \cash_return[3]~2092 .operation_mode = "normal";
+defparam \cash_return[3]~2092 .output_mode = "comb_only";
+defparam \cash_return[3]~2092 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_E6
+flex10ke_lcell \Add2|adder|result_node|cs_buffer[5] (
+// Equation(s):
+// \Add2|adder|result_node|cs_buffer [5] = \Add1|adder|result_node|cs_buffer [4] $ \PV~dataout [4] $ \Add2|adder|result_node|cout [4]
+// \Add2|adder|result_node|cout [5] = CARRY(\Add1|adder|result_node|cs_buffer [4] & (\Add2|adder|result_node|cout [4] # !\PV~dataout [4]) # !\Add1|adder|result_node|cs_buffer [4] & !\PV~dataout [4] & \Add2|adder|result_node|cout [4])
+
+	.dataa(\Add1|adder|result_node|cs_buffer [4]),
+	.datab(\PV~dataout [4]),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add2|adder|result_node|cout [4]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add2|adder|result_node|cs_buffer [5]),
+	.regout(),
+	.cout(\Add2|adder|result_node|cout [5]),
+	.cascout());
+// synopsys translate_off
+defparam \Add2|adder|result_node|cs_buffer[5] .cin_used = "true";
+defparam \Add2|adder|result_node|cs_buffer[5] .clock_enable_mode = "false";
+defparam \Add2|adder|result_node|cs_buffer[5] .lut_mask = "96b2";
+defparam \Add2|adder|result_node|cs_buffer[5] .operation_mode = "arithmetic";
+defparam \Add2|adder|result_node|cs_buffer[5] .output_mode = "comb_only";
+defparam \Add2|adder|result_node|cs_buffer[5] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_E8
+flex10ke_lcell \cash_return[4]~2075 (
+// Equation(s):
+// \cash_return[4]~2125  = !\cash_return[4]~2074_combout  & (\Add2|adder|result_node|cs_buffer [5] # !\y~reg0_regout  # !\LessThan2~926_combout )
+
+	.dataa(\cash_return[4]~2074_combout ),
+	.datab(\LessThan2~926_combout ),
+	.datac(\y~reg0_regout ),
+	.datad(\Add2|adder|result_node|cs_buffer [5]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[4]~2075_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\cash_return[4]~2125 ));
+// synopsys translate_off
+defparam \cash_return[4]~2075 .clock_enable_mode = "false";
+defparam \cash_return[4]~2075 .lut_mask = "5515";
+defparam \cash_return[4]~2075 .operation_mode = "normal";
+defparam \cash_return[4]~2075 .output_mode = "none";
+defparam \cash_return[4]~2075 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_E8
+flex10ke_lcell \cash_return[4]~2093 (
+// Equation(s):
+// \cash_return[4]~2093_combout  = (\LessThan2~926_combout  # !\Equal1~207_combout  # !\y~reg0_regout  # !\MV[4]~reg0_regout ) & CASCADE(\cash_return[4]~2125 )
+
+	.dataa(\MV[4]~reg0_regout ),
+	.datab(\y~reg0_regout ),
+	.datac(\Equal1~207_combout ),
+	.datad(\LessThan2~926_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\cash_return[4]~2125 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[4]~2093_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \cash_return[4]~2093 .clock_enable_mode = "false";
+defparam \cash_return[4]~2093 .lut_mask = "ff7f";
+defparam \cash_return[4]~2093 .operation_mode = "normal";
+defparam \cash_return[4]~2093 .output_mode = "comb_only";
+defparam \cash_return[4]~2093 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_E6
+flex10ke_lcell \Add2|adder|result_node|cs_buffer[6] (
+// Equation(s):
+// \Add2|adder|result_node|cs_buffer [6] = \Add1|adder|result_node|cs_buffer [5] $ \PV~dataout [5] $ \Add2|adder|result_node|cout [5]
+// \Add2|adder|result_node|cout [6] = CARRY(\Add1|adder|result_node|cs_buffer [5] & (\Add2|adder|result_node|cout [5] # !\PV~dataout [5]) # !\Add1|adder|result_node|cs_buffer [5] & !\PV~dataout [5] & \Add2|adder|result_node|cout [5])
+
+	.dataa(\Add1|adder|result_node|cs_buffer [5]),
+	.datab(\PV~dataout [5]),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add2|adder|result_node|cout [5]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add2|adder|result_node|cs_buffer [6]),
+	.regout(),
+	.cout(\Add2|adder|result_node|cout [6]),
+	.cascout());
+// synopsys translate_off
+defparam \Add2|adder|result_node|cs_buffer[6] .cin_used = "true";
+defparam \Add2|adder|result_node|cs_buffer[6] .clock_enable_mode = "false";
+defparam \Add2|adder|result_node|cs_buffer[6] .lut_mask = "96b2";
+defparam \Add2|adder|result_node|cs_buffer[6] .operation_mode = "arithmetic";
+defparam \Add2|adder|result_node|cs_buffer[6] .output_mode = "comb_only";
+defparam \Add2|adder|result_node|cs_buffer[6] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_E11
+flex10ke_lcell \cash_return[5]~2078 (
+// Equation(s):
+// \cash_return[5]~2129  = !\cash_return[5]~2077_combout  & (\Add2|adder|result_node|cs_buffer [6] # !\y~reg0_regout  # !\LessThan2~926_combout )
+
+	.dataa(\cash_return[5]~2077_combout ),
+	.datab(\LessThan2~926_combout ),
+	.datac(\y~reg0_regout ),
+	.datad(\Add2|adder|result_node|cs_buffer [6]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[5]~2078_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\cash_return[5]~2129 ));
+// synopsys translate_off
+defparam \cash_return[5]~2078 .clock_enable_mode = "false";
+defparam \cash_return[5]~2078 .lut_mask = "5515";
+defparam \cash_return[5]~2078 .operation_mode = "normal";
+defparam \cash_return[5]~2078 .output_mode = "none";
+defparam \cash_return[5]~2078 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC6_E11
+flex10ke_lcell \cash_return[5]~2094 (
+// Equation(s):
+// \cash_return[5]~2094_combout  = (\LessThan2~926_combout  # !\Equal1~207_combout  # !\y~reg0_regout  # !\MV[5]~reg0_regout ) & CASCADE(\cash_return[5]~2129 )
+
+	.dataa(\MV[5]~reg0_regout ),
+	.datab(\y~reg0_regout ),
+	.datac(\Equal1~207_combout ),
+	.datad(\LessThan2~926_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\cash_return[5]~2129 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[5]~2094_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \cash_return[5]~2094 .clock_enable_mode = "false";
+defparam \cash_return[5]~2094 .lut_mask = "ff7f";
+defparam \cash_return[5]~2094 .operation_mode = "normal";
+defparam \cash_return[5]~2094 .output_mode = "comb_only";
+defparam \cash_return[5]~2094 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_E6
+flex10ke_lcell \Add2|adder|result_node|cs_buffer[7] (
+// Equation(s):
+// \Add2|adder|result_node|cs_buffer [7] = \Add1|adder|result_node|cs_buffer [6] $ \PV~dataout [6] $ \Add2|adder|result_node|cout [6]
+// \Add2|adder|result_node|cout [7] = CARRY(\Add1|adder|result_node|cs_buffer [6] & (\Add2|adder|result_node|cout [6] # !\PV~dataout [6]) # !\Add1|adder|result_node|cs_buffer [6] & !\PV~dataout [6] & \Add2|adder|result_node|cout [6])
+
+	.dataa(\Add1|adder|result_node|cs_buffer [6]),
+	.datab(\PV~dataout [6]),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add2|adder|result_node|cout [6]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add2|adder|result_node|cs_buffer [7]),
+	.regout(),
+	.cout(\Add2|adder|result_node|cout [7]),
+	.cascout());
+// synopsys translate_off
+defparam \Add2|adder|result_node|cs_buffer[7] .cin_used = "true";
+defparam \Add2|adder|result_node|cs_buffer[7] .clock_enable_mode = "false";
+defparam \Add2|adder|result_node|cs_buffer[7] .lut_mask = "96b2";
+defparam \Add2|adder|result_node|cs_buffer[7] .operation_mode = "arithmetic";
+defparam \Add2|adder|result_node|cs_buffer[7] .output_mode = "comb_only";
+defparam \Add2|adder|result_node|cs_buffer[7] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC1_E18
+flex10ke_lcell \cash_return[6]~2081 (
+// Equation(s):
+// \cash_return[6]~2133  = !\cash_return[6]~2080_combout  & (\Add2|adder|result_node|cs_buffer [7] # !\y~reg0_regout  # !\LessThan2~926_combout )
+
+	.dataa(\cash_return[6]~2080_combout ),
+	.datab(\LessThan2~926_combout ),
+	.datac(\y~reg0_regout ),
+	.datad(\Add2|adder|result_node|cs_buffer [7]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[6]~2081_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\cash_return[6]~2133 ));
+// synopsys translate_off
+defparam \cash_return[6]~2081 .clock_enable_mode = "false";
+defparam \cash_return[6]~2081 .lut_mask = "5515";
+defparam \cash_return[6]~2081 .operation_mode = "normal";
+defparam \cash_return[6]~2081 .output_mode = "none";
+defparam \cash_return[6]~2081 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC2_E18
+flex10ke_lcell \cash_return[6]~2095 (
+// Equation(s):
+// \cash_return[6]~2095_combout  = (\LessThan2~926_combout  # !\Equal1~207_combout  # !\y~reg0_regout  # !\MV[6]~reg0_regout ) & CASCADE(\cash_return[6]~2133 )
+
+	.dataa(\MV[6]~reg0_regout ),
+	.datab(\y~reg0_regout ),
+	.datac(\Equal1~207_combout ),
+	.datad(\LessThan2~926_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\cash_return[6]~2133 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[6]~2095_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \cash_return[6]~2095 .clock_enable_mode = "false";
+defparam \cash_return[6]~2095 .lut_mask = "ff7f";
+defparam \cash_return[6]~2095 .operation_mode = "normal";
+defparam \cash_return[6]~2095 .output_mode = "comb_only";
+defparam \cash_return[6]~2095 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_E6
+flex10ke_lcell \Add2|adder|result_node|cs_buffer[8] (
+// Equation(s):
+// \Add2|adder|result_node|cs_buffer [8] = \Add1|adder|result_node|cs_buffer [7] $ \PV~dataout [7] $ \Add2|adder|result_node|cout [7]
+// \Add2|adder|result_node|cout [8] = CARRY(\Add1|adder|result_node|cs_buffer [7] & (\Add2|adder|result_node|cout [7] # !\PV~dataout [7]) # !\Add1|adder|result_node|cs_buffer [7] & !\PV~dataout [7] & \Add2|adder|result_node|cout [7])
+
+	.dataa(\Add1|adder|result_node|cs_buffer [7]),
+	.datab(\PV~dataout [7]),
+	.datac(vcc),
+	.datad(vcc),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add2|adder|result_node|cout [7]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add2|adder|result_node|cs_buffer [8]),
+	.regout(),
+	.cout(\Add2|adder|result_node|cout [8]),
+	.cascout());
+// synopsys translate_off
+defparam \Add2|adder|result_node|cs_buffer[8] .cin_used = "true";
+defparam \Add2|adder|result_node|cs_buffer[8] .clock_enable_mode = "false";
+defparam \Add2|adder|result_node|cs_buffer[8] .lut_mask = "96b2";
+defparam \Add2|adder|result_node|cs_buffer[8] .operation_mode = "arithmetic";
+defparam \Add2|adder|result_node|cs_buffer[8] .output_mode = "comb_only";
+defparam \Add2|adder|result_node|cs_buffer[8] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_E11
+flex10ke_lcell \cash_return[7]~2084 (
+// Equation(s):
+// \cash_return[7]~2137  = !\cash_return[7]~2083_combout  & (\Add2|adder|result_node|cs_buffer [8] # !\y~reg0_regout  # !\LessThan2~926_combout )
+
+	.dataa(\cash_return[7]~2083_combout ),
+	.datab(\LessThan2~926_combout ),
+	.datac(\y~reg0_regout ),
+	.datad(\Add2|adder|result_node|cs_buffer [8]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[7]~2084_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\cash_return[7]~2137 ));
+// synopsys translate_off
+defparam \cash_return[7]~2084 .clock_enable_mode = "false";
+defparam \cash_return[7]~2084 .lut_mask = "5515";
+defparam \cash_return[7]~2084 .operation_mode = "normal";
+defparam \cash_return[7]~2084 .output_mode = "none";
+defparam \cash_return[7]~2084 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_E11
+flex10ke_lcell \cash_return[7]~2096 (
+// Equation(s):
+// \cash_return[7]~2096_combout  = (\LessThan2~926_combout  # !\Equal1~207_combout  # !\y~reg0_regout  # !\MV[7]~reg0_regout ) & CASCADE(\cash_return[7]~2137 )
+
+	.dataa(\MV[7]~reg0_regout ),
+	.datab(\y~reg0_regout ),
+	.datac(\Equal1~207_combout ),
+	.datad(\LessThan2~926_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\cash_return[7]~2137 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[7]~2096_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \cash_return[7]~2096 .clock_enable_mode = "false";
+defparam \cash_return[7]~2096 .lut_mask = "ff7f";
+defparam \cash_return[7]~2096 .operation_mode = "normal";
+defparam \cash_return[7]~2096 .output_mode = "comb_only";
+defparam \cash_return[7]~2096 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC5_E6
+flex10ke_lcell \Add2|adder|unreg_res_node[9] (
+// Equation(s):
+// \Add2|adder|unreg_res_node [9] = \PV~dataout [8] $ \Add2|adder|result_node|cout [8] $ \Add1|adder|result_node|cs_buffer [8]
+
+	.dataa(vcc),
+	.datab(\PV~dataout [8]),
+	.datac(vcc),
+	.datad(\Add1|adder|result_node|cs_buffer [8]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(\Add2|adder|result_node|cout [8]),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Add2|adder|unreg_res_node [9]),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Add2|adder|unreg_res_node[9] .cin_used = "true";
+defparam \Add2|adder|unreg_res_node[9] .clock_enable_mode = "false";
+defparam \Add2|adder|unreg_res_node[9] .lut_mask = "c33c";
+defparam \Add2|adder|unreg_res_node[9] .operation_mode = "normal";
+defparam \Add2|adder|unreg_res_node[9] .output_mode = "comb_only";
+defparam \Add2|adder|unreg_res_node[9] .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_E18
+flex10ke_lcell \cash_return[8]~2087 (
+// Equation(s):
+// \cash_return[8]~2141  = !\cash_return[8]~2086_combout  & (\Add2|adder|unreg_res_node [9] # !\y~reg0_regout  # !\LessThan2~926_combout )
+
+	.dataa(\cash_return[8]~2086_combout ),
+	.datab(\LessThan2~926_combout ),
+	.datac(\y~reg0_regout ),
+	.datad(\Add2|adder|unreg_res_node [9]),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[8]~2087_combout ),
+	.regout(),
+	.cout(),
+	.cascout(\cash_return[8]~2141 ));
+// synopsys translate_off
+defparam \cash_return[8]~2087 .clock_enable_mode = "false";
+defparam \cash_return[8]~2087 .lut_mask = "5515";
+defparam \cash_return[8]~2087 .operation_mode = "normal";
+defparam \cash_return[8]~2087 .output_mode = "none";
+defparam \cash_return[8]~2087 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC4_E18
+flex10ke_lcell \cash_return[8]~2097 (
+// Equation(s):
+// \cash_return[8]~2097_combout  = (\LessThan2~926_combout  # !\Equal1~207_combout  # !\y~reg0_regout  # !\MV[8]~reg0_regout ) & CASCADE(\cash_return[8]~2141 )
+
+	.dataa(\MV[8]~reg0_regout ),
+	.datab(\y~reg0_regout ),
+	.datac(\Equal1~207_combout ),
+	.datad(\LessThan2~926_combout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(\cash_return[8]~2141 ),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\cash_return[8]~2097_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \cash_return[8]~2097 .clock_enable_mode = "false";
+defparam \cash_return[8]~2097 .lut_mask = "ff7f";
+defparam \cash_return[8]~2097 .operation_mode = "normal";
+defparam \cash_return[8]~2097 .output_mode = "comb_only";
+defparam \cash_return[8]~2097 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at LC3_E8
+flex10ke_lcell \Y~28 (
+// Equation(s):
+// \Y~28_combout  = !\Equal1~207_combout  & (\y~reg0_regout  & !\LessThan2~926_combout  # !\y~reg0_regout  & (!\LessThan0~1355_combout ))
+
+	.dataa(\Equal1~207_combout ),
+	.datab(\LessThan2~926_combout ),
+	.datac(\LessThan0~1355_combout ),
+	.datad(\y~reg0_regout ),
+	.aclr(gnd),
+	.aload(gnd),
+	.clk(gnd),
+	.cin(gnd),
+	.cascin(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.combout(\Y~28_combout ),
+	.regout(),
+	.cout(),
+	.cascout());
+// synopsys translate_off
+defparam \Y~28 .clock_enable_mode = "false";
+defparam \Y~28 .lut_mask = "1105";
+defparam \Y~28 .operation_mode = "normal";
+defparam \Y~28 .output_mode = "comb_only";
+defparam \Y~28 .packed_mode = "false";
+// synopsys translate_on
+
+// atom is at PIN_83
+flex10ke_io \purchase~I (
+	.datain(\purchase~39_combout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(purchase));
+// synopsys translate_off
+defparam \purchase~I .feedback_mode = "none";
+defparam \purchase~I .operation_mode = "output";
+defparam \purchase~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_87
+flex10ke_io \Tk_Cl[0]~I (
+	.datain(\Tk_Cl[0]$latch~combout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(Tk_Cl[0]));
+// synopsys translate_off
+defparam \Tk_Cl[0]~I .feedback_mode = "none";
+defparam \Tk_Cl[0]~I .operation_mode = "output";
+defparam \Tk_Cl[0]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_64
+flex10ke_io \Tk_Cl[1]~I (
+	.datain(\Tk_Cl[1]$latch~combout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(Tk_Cl[1]));
+// synopsys translate_off
+defparam \Tk_Cl[1]~I .feedback_mode = "none";
+defparam \Tk_Cl[1]~I .operation_mode = "output";
+defparam \Tk_Cl[1]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_99
+flex10ke_io \Tk_Cl[2]~I (
+	.datain(\Tk_Cl[2]$latch~combout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(Tk_Cl[2]));
+// synopsys translate_off
+defparam \Tk_Cl[2]~I .feedback_mode = "none";
+defparam \Tk_Cl[2]~I .operation_mode = "output";
+defparam \Tk_Cl[2]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_28
+flex10ke_io \Tk_Cl[3]~I (
+	.datain(\Tk_Cl[3]$latch~combout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(Tk_Cl[3]));
+// synopsys translate_off
+defparam \Tk_Cl[3]~I .feedback_mode = "none";
+defparam \Tk_Cl[3]~I .operation_mode = "output";
+defparam \Tk_Cl[3]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_26
+flex10ke_io \Tk_Cl[4]~I (
+	.datain(\Tk_Cl[4]$latch~combout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(Tk_Cl[4]));
+// synopsys translate_off
+defparam \Tk_Cl[4]~I .feedback_mode = "none";
+defparam \Tk_Cl[4]~I .operation_mode = "output";
+defparam \Tk_Cl[4]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_89
+flex10ke_io \Tk_Cl[5]~I (
+	.datain(\Tk_Cl[5]$latch~combout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(Tk_Cl[5]));
+// synopsys translate_off
+defparam \Tk_Cl[5]~I .feedback_mode = "none";
+defparam \Tk_Cl[5]~I .operation_mode = "output";
+defparam \Tk_Cl[5]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_65
+flex10ke_io \Tk_Cl[6]~I (
+	.datain(\Tk_Cl[6]$latch~combout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(Tk_Cl[6]));
+// synopsys translate_off
+defparam \Tk_Cl[6]~I .feedback_mode = "none";
+defparam \Tk_Cl[6]~I .operation_mode = "output";
+defparam \Tk_Cl[6]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_27
+flex10ke_io \Tk_Cl[7]~I (
+	.datain(\Tk_Cl[8]$latch~combout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(Tk_Cl[7]));
+// synopsys translate_off
+defparam \Tk_Cl[7]~I .feedback_mode = "none";
+defparam \Tk_Cl[7]~I .operation_mode = "output";
+defparam \Tk_Cl[7]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_36
+flex10ke_io \Tk_Cl[8]~I (
+	.datain(\Tk_Cl[8]$latch~4_combout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(Tk_Cl[8]));
+// synopsys translate_off
+defparam \Tk_Cl[8]~I .feedback_mode = "none";
+defparam \Tk_Cl[8]~I .operation_mode = "output";
+defparam \Tk_Cl[8]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_20
+flex10ke_io \cash_return[0]~I (
+	.datain(!\cash_return[0]~2089_combout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(cash_return[0]));
+// synopsys translate_off
+defparam \cash_return[0]~I .feedback_mode = "none";
+defparam \cash_return[0]~I .operation_mode = "output";
+defparam \cash_return[0]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_67
+flex10ke_io \cash_return[1]~I (
+	.datain(!\cash_return[1]~2090_combout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(cash_return[1]));
+// synopsys translate_off
+defparam \cash_return[1]~I .feedback_mode = "none";
+defparam \cash_return[1]~I .operation_mode = "output";
+defparam \cash_return[1]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_63
+flex10ke_io \cash_return[2]~I (
+	.datain(!\cash_return[2]~2091_combout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(cash_return[2]));
+// synopsys translate_off
+defparam \cash_return[2]~I .feedback_mode = "none";
+defparam \cash_return[2]~I .operation_mode = "output";
+defparam \cash_return[2]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_116
+flex10ke_io \cash_return[3]~I (
+	.datain(!\cash_return[3]~2092_combout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(cash_return[3]));
+// synopsys translate_off
+defparam \cash_return[3]~I .feedback_mode = "none";
+defparam \cash_return[3]~I .operation_mode = "output";
+defparam \cash_return[3]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_79
+flex10ke_io \cash_return[4]~I (
+	.datain(!\cash_return[4]~2093_combout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(cash_return[4]));
+// synopsys translate_off
+defparam \cash_return[4]~I .feedback_mode = "none";
+defparam \cash_return[4]~I .operation_mode = "output";
+defparam \cash_return[4]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_17
+flex10ke_io \cash_return[5]~I (
+	.datain(!\cash_return[5]~2094_combout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(cash_return[5]));
+// synopsys translate_off
+defparam \cash_return[5]~I .feedback_mode = "none";
+defparam \cash_return[5]~I .operation_mode = "output";
+defparam \cash_return[5]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_81
+flex10ke_io \cash_return[6]~I (
+	.datain(!\cash_return[6]~2095_combout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(cash_return[6]));
+// synopsys translate_off
+defparam \cash_return[6]~I .feedback_mode = "none";
+defparam \cash_return[6]~I .operation_mode = "output";
+defparam \cash_return[6]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_62
+flex10ke_io \cash_return[7]~I (
+	.datain(!\cash_return[7]~2096_combout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(cash_return[7]));
+// synopsys translate_off
+defparam \cash_return[7]~I .feedback_mode = "none";
+defparam \cash_return[7]~I .operation_mode = "output";
+defparam \cash_return[7]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_121
+flex10ke_io \cash_return[8]~I (
+	.datain(!\cash_return[8]~2097_combout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(cash_return[8]));
+// synopsys translate_off
+defparam \cash_return[8]~I .feedback_mode = "none";
+defparam \cash_return[8]~I .operation_mode = "output";
+defparam \cash_return[8]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_92
+flex10ke_io \MV[0]~I (
+	.datain(\MV[0]~reg0_regout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(MV[0]));
+// synopsys translate_off
+defparam \MV[0]~I .feedback_mode = "none";
+defparam \MV[0]~I .operation_mode = "output";
+defparam \MV[0]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_96
+flex10ke_io \MV[1]~I (
+	.datain(\MV[1]~reg0_regout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(MV[1]));
+// synopsys translate_off
+defparam \MV[1]~I .feedback_mode = "none";
+defparam \MV[1]~I .operation_mode = "output";
+defparam \MV[1]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_73
+flex10ke_io \MV[2]~I (
+	.datain(\MV[2]~reg0_regout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(MV[2]));
+// synopsys translate_off
+defparam \MV[2]~I .feedback_mode = "none";
+defparam \MV[2]~I .operation_mode = "output";
+defparam \MV[2]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_31
+flex10ke_io \MV[3]~I (
+	.datain(\MV[3]~reg0_regout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(MV[3]));
+// synopsys translate_off
+defparam \MV[3]~I .feedback_mode = "none";
+defparam \MV[3]~I .operation_mode = "output";
+defparam \MV[3]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_109
+flex10ke_io \MV[4]~I (
+	.datain(\MV[4]~reg0_regout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(MV[4]));
+// synopsys translate_off
+defparam \MV[4]~I .feedback_mode = "none";
+defparam \MV[4]~I .operation_mode = "output";
+defparam \MV[4]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_101
+flex10ke_io \MV[5]~I (
+	.datain(\MV[5]~reg0_regout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(MV[5]));
+// synopsys translate_off
+defparam \MV[5]~I .feedback_mode = "none";
+defparam \MV[5]~I .operation_mode = "output";
+defparam \MV[5]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_118
+flex10ke_io \MV[6]~I (
+	.datain(\MV[6]~reg0_regout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(MV[6]));
+// synopsys translate_off
+defparam \MV[6]~I .feedback_mode = "none";
+defparam \MV[6]~I .operation_mode = "output";
+defparam \MV[6]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_110
+flex10ke_io \MV[7]~I (
+	.datain(\MV[7]~reg0_regout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(MV[7]));
+// synopsys translate_off
+defparam \MV[7]~I .feedback_mode = "none";
+defparam \MV[7]~I .operation_mode = "output";
+defparam \MV[7]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_29
+flex10ke_io \MV[8]~I (
+	.datain(\MV[8]~reg0_regout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(MV[8]));
+// synopsys translate_off
+defparam \MV[8]~I .feedback_mode = "none";
+defparam \MV[8]~I .operation_mode = "output";
+defparam \MV[8]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_78
+flex10ke_io \MV[9]~I (
+	.datain(\MV[9]~reg0_regout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(MV[9]));
+// synopsys translate_off
+defparam \MV[9]~I .feedback_mode = "none";
+defparam \MV[9]~I .operation_mode = "output";
+defparam \MV[9]~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_68
+flex10ke_io \y~I (
+	.datain(\y~reg0_regout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(y));
+// synopsys translate_off
+defparam \y~I .feedback_mode = "none";
+defparam \y~I .operation_mode = "output";
+defparam \y~I .reg_source_mode = "none";
+// synopsys translate_on
+
+// atom is at PIN_117
+flex10ke_io \Y~I (
+	.datain(\Y~28_combout ),
+	.clk(gnd),
+	.ena(vcc),
+	.aclr(gnd),
+	.oe(vcc),
+	.devclrn(devclrn),
+	.devpor(devpor),
+	.devoe(devoe),
+	.dataout(),
+	.padio(Y));
+// synopsys translate_off
+defparam \Y~I .feedback_mode = "none";
+defparam \Y~I .operation_mode = "output";
+defparam \Y~I .reg_source_mode = "none";
+// synopsys translate_on
+
+endmodule

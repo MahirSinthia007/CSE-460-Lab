@@ -1,0 +1,187 @@
+ -- Copyright (C) 1991-2008 Altera Corporation
+ -- Your use of Altera Corporation's design tools, logic functions 
+ -- and other software and tools, and its AMPP partner logic 
+ -- functions, and any output files from any of the foregoing 
+ -- (including device programming or simulation files), and any 
+ -- associated documentation or information are expressly subject 
+ -- to the terms and conditions of the Altera Program License 
+ -- Subscription Agreement, Altera MegaCore Function License 
+ -- Agreement, or other applicable license agreement, including, 
+ -- without limitation, that your use is for the sole purpose of 
+ -- programming logic devices manufactured by Altera and sold by 
+ -- Altera or its authorized distributors.  Please refer to the 
+ -- applicable agreement for further details.
+ -- 
+ -- This is a Quartus II output file. It is for reporting purposes only, and is
+ -- not intended for use as a Quartus II input file. This file cannot be used
+ -- to make Quartus II pin assignments - for instructions on how to make pin
+ -- assignments, please see Quartus II help.
+ ------------------------------------------------------------------------------
+
+
+
+ ------------------------------------------------------------------------------
+ -- NC         : No Connect. This pin has no internal connection to the device.
+ -- VCC_INT    : Dedicated power pin, which MUST be connected to VCC  (2.5V).
+ -- VCC_IO     : Dedicated power pin, which MUST be connected to VCC  (Refer to
+ --              the table below for voltage).
+ -- GND        : Dedicated ground pin, which MUST be connected to GND.
+ -- GND+       : Unused input. This pin should be connected to GND. It may also
+ --              be connected  to a  valid signal  on the board  (low, high, or
+ --              toggling)  if that signal is required for a different revision
+ --              of the design.
+ -- GND*       : Unused  I/O  pin.   This pin can either be left unconnected or
+ --              connected to GND.  Connecting this pin to GND will improve the
+ --              device's immunity to noise.
+ ------------------------------------------------------------------------------
+
+
+Quartus II Version 8.1 Build 163 10/28/2008 SJ Web Edition
+CHIP  "VM"  ASSIGNED TO AN: EPF10K30ETC144-1
+
+Pin Name/Usage               : Location  : Dir.   : I/O Standard      : Voltage : I/O Bank  : User Assignment
+-------------------------------------------------------------------------------------------------------------
+TCK                          : 1         : input  :                   :         :           :                
+CONF_DONE                    : 2         : bidir  :                   :         :           :                
+nCEO                         : 3         : output :                   :         :           :                
+TDO                          : 4         : output :                   :         :           :                
+VCC_IO                       : 5         : power  :                   : 3.3V    :           :                
+VCC_INT                      : 6         : power  :                   : 2.5V    :           :                
+GND*                         : 7         :        :                   :         :           :                
+GND*                         : 8         :        :                   :         :           :                
+GND*                         : 9         :        :                   :         :           :                
+GND*                         : 10        :        :                   :         :           :                
+GND*                         : 11        :        :                   :         :           :                
+GND*                         : 12        :        :                   :         :           :                
+GND*                         : 13        :        :                   :         :           :                
+GND*                         : 14        :        :                   :         :           :                
+GND_INT                      : 15        : gnd    :                   :         :           :                
+GND_INT                      : 16        : gnd    :                   :         :           :                
+cash_return[5]               : 17        : output : LVTTL/LVCMOS      :         :           : N              
+GND*                         : 18        :        :                   :         :           :                
+GND*                         : 19        :        :                   :         :           :                
+cash_return[0]               : 20        : output : LVTTL/LVCMOS      :         :           : N              
+GND*                         : 21        :        :                   :         :           :                
+GND*                         : 22        :        :                   :         :           :                
+GND*                         : 23        :        :                   :         :           :                
+VCC_IO                       : 24        : power  :                   : 3.3V    :           :                
+VCC_INT                      : 25        : power  :                   : 2.5V    :           :                
+Tk_Cl[4]                     : 26        : output : LVTTL/LVCMOS      :         :           : N              
+Tk_Cl[7]                     : 27        : output : LVTTL/LVCMOS      :         :           : N              
+Tk_Cl[3]                     : 28        : output : LVTTL/LVCMOS      :         :           : N              
+MV[8]                        : 29        : output : LVTTL/LVCMOS      :         :           : N              
+GND*                         : 30        :        :                   :         :           :                
+MV[3]                        : 31        : output : LVTTL/LVCMOS      :         :           : N              
+GND*                         : 32        :        :                   :         :           :                
+GND*                         : 33        :        :                   :         :           :                
+TMS                          : 34        : input  :                   :         :           :                
+nSTATUS                      : 35        : bidir  :                   :         :           :                
+Tk_Cl[8]                     : 36        : output : LVTTL/LVCMOS      :         :           : N              
+GND*                         : 37        :        :                   :         :           :                
+GND*                         : 38        :        :                   :         :           :                
+GND*                         : 39        :        :                   :         :           :                
+GND_INT                      : 40        : gnd    :                   :         :           :                
+GND*                         : 41        :        :                   :         :           :                
+GND*                         : 42        :        :                   :         :           :                
+GND*                         : 43        :        :                   :         :           :                
+GND*                         : 44        :        :                   :         :           :                
+VCC_IO                       : 45        : power  :                   : 3.3V    :           :                
+GND*                         : 46        :        :                   :         :           :                
+GND*                         : 47        :        :                   :         :           :                
+GND*                         : 48        :        :                   :         :           :                
+GND*                         : 49        :        :                   :         :           :                
+GND_INT                      : 50        : gnd    :                   :         :           :                
+GND*                         : 51        :        :                   :         :           :                
+VCC_INT                      : 52        : power  :                   : 2.5V    :           :                
+VCC_CKLK                     : 53        : power  :                   : 2.5V    :           :                
+cash_in[1]                   : 54        : input  : LVTTL/LVCMOS      :         :           : N              
+Clock                        : 55        : input  : LVTTL/LVCMOS      :         :           : N              
+cash_in[0]                   : 56        : input  : LVTTL/LVCMOS      :         :           : N              
+GND_CKLK                     : 57        : gnd    :                   :         :           :                
+GND_INT                      : 58        : gnd    :                   :         :           :                
+GND*                         : 59        :        :                   :         :           :                
+GND*                         : 60        :        :                   :         :           :                
+VCC_IO                       : 61        : power  :                   : 3.3V    :           :                
+cash_return[7]               : 62        : output : LVTTL/LVCMOS      :         :           : N              
+cash_return[2]               : 63        : output : LVTTL/LVCMOS      :         :           : N              
+Tk_Cl[1]                     : 64        : output : LVTTL/LVCMOS      :         :           : N              
+Tk_Cl[6]                     : 65        : output : LVTTL/LVCMOS      :         :           : N              
+GND_INT                      : 66        : gnd    :                   :         :           :                
+cash_return[1]               : 67        : output : LVTTL/LVCMOS      :         :           : N              
+y                            : 68        : output : LVTTL/LVCMOS      :         :           : N              
+PV[9]                        : 69        : input  : LVTTL/LVCMOS      :         :           : N              
+GND*                         : 70        :        :                   :         :           :                
+VCC_IO                       : 71        : power  :                   : 3.3V    :           :                
+GND*                         : 72        :        :                   :         :           :                
+MV[2]                        : 73        : output : LVTTL/LVCMOS      :         :           : N              
+nCONFIG                      : 74        : input  :                   :         :           :                
+VCC_INT                      : 75        : power  :                   : 2.5V    :           :                
+MSEL1                        : 76        : input  :                   :         :           :                
+MSEL0                        : 77        : input  :                   :         :           :                
+MV[9]                        : 78        : output : LVTTL/LVCMOS      :         :           : N              
+cash_return[4]               : 79        : output : LVTTL/LVCMOS      :         :           : N              
+GND*                         : 80        :        :                   :         :           :                
+cash_return[6]               : 81        : output : LVTTL/LVCMOS      :         :           : N              
+GND*                         : 82        :        :                   :         :           :                
+purchase                     : 83        : output : LVTTL/LVCMOS      :         :           : N              
+GND_INT                      : 84        : gnd    :                   :         :           :                
+GND_INT                      : 85        : gnd    :                   :         :           :                
+PV[1]                        : 86        : input  : LVTTL/LVCMOS      :         :           : N              
+Tk_Cl[0]                     : 87        : output : LVTTL/LVCMOS      :         :           : N              
+GND*                         : 88        :        :                   :         :           :                
+Tk_Cl[5]                     : 89        : output : LVTTL/LVCMOS      :         :           : N              
+GND*                         : 90        :        :                   :         :           :                
+GND*                         : 91        :        :                   :         :           :                
+MV[0]                        : 92        : output : LVTTL/LVCMOS      :         :           : N              
+VCC_INT                      : 93        : power  :                   : 2.5V    :           :                
+VCC_IO                       : 94        : power  :                   : 3.3V    :           :                
+GND*                         : 95        :        :                   :         :           :                
+MV[1]                        : 96        : output : LVTTL/LVCMOS      :         :           : N              
+GND*                         : 97        :        :                   :         :           :                
+GND*                         : 98        :        :                   :         :           :                
+Tk_Cl[2]                     : 99        : output : LVTTL/LVCMOS      :         :           : N              
+GND*                         : 100       :        :                   :         :           :                
+MV[5]                        : 101       : output : LVTTL/LVCMOS      :         :           : N              
+GND*                         : 102       :        :                   :         :           :                
+GND_INT                      : 103       : gnd    :                   :         :           :                
+GND_INT                      : 104       : gnd    :                   :         :           :                
+TDI                          : 105       : input  :                   :         :           :                
+nCE                          : 106       : input  :                   :         :           :                
+DCLK                         : 107       : bidir  :                   :         :           :                
+DATA0                        : 108       : input  :                   :         :           :                
+MV[4]                        : 109       : output : LVTTL/LVCMOS      :         :           : N              
+MV[7]                        : 110       : output : LVTTL/LVCMOS      :         :           : N              
+GND*                         : 111       :        :                   :         :           :                
+PV[7]                        : 112       : input  : LVTTL/LVCMOS      :         :           : N              
+PV[0]                        : 113       : input  : LVTTL/LVCMOS      :         :           : N              
+PV[4]                        : 114       : input  : LVTTL/LVCMOS      :         :           : N              
+VCC_IO                       : 115       : power  :                   : 3.3V    :           :                
+cash_return[3]               : 116       : output : LVTTL/LVCMOS      :         :           : N              
+Y                            : 117       : output : LVTTL/LVCMOS      :         :           : N              
+MV[6]                        : 118       : output : LVTTL/LVCMOS      :         :           : N              
+PV[3]                        : 119       : input  : LVTTL/LVCMOS      :         :           : N              
+PV[2]                        : 120       : input  : LVTTL/LVCMOS      :         :           : N              
+cash_return[8]               : 121       : output : LVTTL/LVCMOS      :         :           : N              
+PV[8]                        : 122       : input  : LVTTL/LVCMOS      :         :           : N              
+VCC_INT                      : 123       : power  :                   : 2.5V    :           :                
+cash_in[2]                   : 124       : input  : LVTTL/LVCMOS      :         :           : N              
+PV[6]                        : 125       : input  : LVTTL/LVCMOS      :         :           : N              
+Reset                        : 126       : input  : LVTTL/LVCMOS      :         :           : N              
+GND_INT                      : 127       : gnd    :                   :         :           :                
+GND*                         : 128       :        :                   :         :           :                
+GND_INT                      : 129       : gnd    :                   :         :           :                
+GND*                         : 130       :        :                   :         :           :                
+GND*                         : 131       :        :                   :         :           :                
+GND*                         : 132       :        :                   :         :           :                
+GND*                         : 133       :        :                   :         :           :                
+VCC_IO                       : 134       : power  :                   : 3.3V    :           :                
+GND*                         : 135       :        :                   :         :           :                
+GND*                         : 136       :        :                   :         :           :                
+GND*                         : 137       :        :                   :         :           :                
+PV[5]                        : 138       : input  : LVTTL/LVCMOS      :         :           : N              
+GND_INT                      : 139       : gnd    :                   :         :           :                
+GND*                         : 140       :        :                   :         :           :                
+GND*                         : 141       :        :                   :         :           :                
+GND*                         : 142       :        :                   :         :           :                
+GND*                         : 143       :        :                   :         :           :                
+GND*                         : 144       :        :                   :         :           :                
